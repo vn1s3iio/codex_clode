@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
 # Run with Git Bash. Only read the source. Build snapshots with a private index.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+if [[ "$0" == */* ]]; then cd "${0%/*}"; fi
+cd ..
 src=/d/xiaobaiFOC
 project=xiaobaiFOC
 mode=${1:-preview}
+if [[ "$mode" == scheduled ]]; then
+  export PATH="/mingw64/bin:/usr/bin:$PATH" GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never
+  exec >.git/xiaobai-sync.log 2>&1
+  date
+  mode=publish
+  git rev-parse --verify -q refs/xiaobai/last >/dev/null || { echo "Run upload first"; exit 1; }
+fi
 ref=refs/xiaobai/last
 stop(){ echo "$*" >&2; exit 1; }
 case "$mode" in preview|upload|publish|watch) ;; *) stop 'Use preview, upload, publish or watch';; esac
