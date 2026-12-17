@@ -7,7 +7,7 @@ project=xiaobaiFOC
 mode=${1:-preview}
 ref=refs/xiaobai/last
 stop(){ echo "$*" >&2; exit 1; }
-case "$mode" in preview|upload|watch) ;; *) stop 'Use preview, upload or watch';; esac
+case "$mode" in preview|upload|publish|watch) ;; *) stop 'Use preview, upload, publish or watch';; esac
 [[ -d "$src/keil_project" && -d "$src/svpwm_explain" ]] || stop 'Check D:/xiaobaiFOC'
 [[ $(git branch --show-current) == main ]] || stop 'Switch to main'
 tmp=$(mktemp -d)
@@ -44,7 +44,7 @@ sync_once(){
   [[ "$mode" != preview ]] || return 0
   if [[ "$mode" == watch ]]; then
     if grep -qE '^[AD]' "$tmp/changes"; then stop 'New or deleted files. Review with upload.'; fi
-  else
+  elif [[ "$mode" == upload ]]; then
     read -r -p 'Review files and permissions. Type PUSH to publish: ' answer
     [[ "$answer" == PUSH ]] || stop 'Cancelled'
   fi
