@@ -1,0 +1,174 @@
+#include "Motor.h"
+#include "motorlib.h"
+#include "motorConfig.h"
+#include "user.h"
+#include "math.h"
+#include "flash.h"
+
+//注入通道采样值（来自user.c）
+extern uint16_t  aADCxINJConvertedData[4];
+extern uint16_t  aADCxConvertedData[4];
+extern uint16_t encoderCount;
+extern int16_t Led1Value;
+
+//flash保存相关电机参数（用于软件零位对齐+电流校正ZeroFind()）
+uint32_t flashpage1datasave[16] = {0};
+uint32_t flashpage1dataread[16] = {0};
+
+//电机参数初始化
+void parameter_init(void)
+{
+		motorflag_s.Encorder = ENCODER;		  //motorflag_s的外部声明在motorlib.h里	
+		motorflag_s.version = VERSION;    // 新增	
+
+	  theta_s.OnePulseNum = PluseNum;  // 编码器一圈的计数值
+    theta_s.MotorPn = Pn;            // 电机极对数
+	
+		scope_s.scope1 = SCOPEGROUP1;									//示波器通道数据初始化
+		scope_s.scope2 = SCOPEGROUP2;
+		scope_s.scope3 = SCOPEGROUP3;
+		scope_s.scope4 = SCOPEGROUP4;
+	
+		data_Arr16[20] = &scope_s.scope1;             //示波器通道选择
+		data_Arr16[21] = &scope_s.scope2;
+		data_Arr16[22] = &scope_s.scope3;
+		data_Arr16[23] = &scope_s.scope4;
+	
+		data_Arr16[29] =  &motorflag_s.version;
+
+}
+
+void motor_control(void)
+{	
+		//ADC采样处理
+		Adcpro(&adcvalue_s,&current_s,&motorflag_s ,aADCxINJConvertedData);
+		
+		//编码器处理
+		coderpro(&theta_s,encoderCount);		
+//		//电角度信号处理	
+//		ThetaPro(&theta_s,&motorflag_s);
+//		//park变换
+//		Park_abctodq(&current_s,&theta_s);
+}
+
+// 软件零位对齐+电流校正（数据保存在flashpage1datasave[16]，引入flash,因ttest1重复，又引出comm_usart，datasave();引出sensorless）
+/**********************************************
+开始校准
+    ↓
+先把转子吸到一个已知方向，记下编码器读数
+    ↓
+让给定磁场缓慢转动，观察编码器方向、累计三相电流
+    ↓
+计算方向与三相比例校正系数
+    ↓
+再次把转子吸到零方向，确认初始位置
+    ↓
+保存 Flash，恢复原来的工作模式
+******************************************************/
+void ZeroFind(void)
+{
+	static int Zerotime;
+	static int16_t halfcountflag;
+	static float Iasum,Ibsum,Icsum;
+	static int savestate1,savestate2;
+	static uint8_t dir;
+	if(motorflag_s.ZeroFlag != 0)//
+	{
+		Zerotime++; //10ms进行计数
+		if(Zerotime == 1)
+		{
+			savestate1 = motorflag_s.Theta_mode;
+			savestate2 = motorflag_s.Conrorl_mode;
+		}
+	
+		motorflag_s.Conrorl_mode = 0; //零点对齐控制
+		motorflag_s.Theta_mode = 2;   //固定角度进行定位
+
+		motorflag_s.Zero_EnPWM = 1;    //打开PWM开关	
+		if(Zerotime<50)
+		{
+			theta_s.CountTeta = 0;        //固定0角度	
+			current_s.Ud = 1.0f;
+			current_s.Uq = 0.0f;	
+		}
+		else if(Zerotime == 50)//一次定位完成
+		{
+			theta_s.PosInit = theta_s.Teta;
+		}
+		else if(Zerotime<180+50)//该阶段耗时1.8s,电机开环旋转一周,判断编码器方向,此处逻辑写的极不规范不要模仿哈
+		{
+			current_s.Ud = 0.5f;
+			current_s.Uq = 0.0f;		
+			theta_s.CountTeta += (2*Pn);
+			if(theta_s.CountTeta>360)
+				theta_s.CountTeta -=360;
+			
+			if(theta_s.Teta>150&&theta_s.Teta<210&&halfcountflag==0)
+				halfcountflag = theta_s.Teta;//标记此时位置
+			if(halfcountflag != 0&&(halfcountflag!=theta_s.Teta)&&(halfcountflag!=5555))
+			{
+				if(halfcountflag>theta_s.Teta)
+				{
+					dir = 1;
+				}
+				else
+				{
+					dir = 0;
+				}			
+					halfcountflag = 5555;	//判定完成
+			}	
+			Iasum+=fabs(current_s.Ia);
+			Ibsum+=fabs(current_s.Ib);
+			Icsum+=fabs(current_s.Ic);			
+		}
+		else if(Zerotime == 180+50)
+		{
+			if(dir == 1)
+				theta_s.motordir = theta_s.motordir==0?1:0;
+			flashpage1datasave[FLASH_MOTORDIR] = theta_s.motordir;
+					//电流校正
+			float average = (Iasum+Ibsum+Icsum)/3;
+			adcvalue_s.currentoffera =	(average/Iasum);
+			adcvalue_s.currentofferb =	(average/Ibsum);
+			adcvalue_s.currentofferc =	(average/Icsum);
+			flashpage1datasave[FLASH_OFFERIU] = Float_HEX(adcvalue_s.currentoffera);
+			flashpage1datasave[FLASH_OFFERIV] = Float_HEX(adcvalue_s.currentofferb);
+			flashpage1datasave[FLASH_OFFERIW] = Float_HEX(adcvalue_s.currentofferc);
+			Iasum = 0;
+			Ibsum = 0;
+			Icsum = 0;
+		}
+		else if(Zerotime < 180+50+50)
+		{
+			theta_s.CountTeta = 0;        //固定0角度	
+			current_s.Ud = 1.0f;
+			current_s.Uq = 0.0f;		
+		}
+		else if(Zerotime == 180+50+50)//二次定位完成
+		{
+			motorflag_s.ZeroFlag = 2;//表示零点已对齐过
+			theta_s.PosInit = theta_s.Teta;
+			//保存到flash数组
+			flashpage1datasave[FLASH_ZEROFLAG] = motorflag_s.ZeroFlag;
+			flashpage1datasave[FLASH_POSINIT] = theta_s.PosInit;
+			//Flash_Save64(DATAADDR1,motorflag_s.ZeroFlag,theta_s.PosInit); 
+		}
+		else if(Zerotime < 180+60+50)
+		{
+		  //wait
+		}
+		else
+		{
+			Flash_Page1_Save((uint32_t *)flashpage1datasave);
+			motorflag_s.ZeroFlag = 0;					
+			motorflag_s.Zero_EnPWM = 0;
+			motorflag_s.Theta_mode = savestate1;
+			motorflag_s.Conrorl_mode = savestate2;
+			theta_s.CountTeta = 0;
+			Zerotime = 0;  
+			halfcountflag = 0;
+			dir = 0;
+		}
+	}
+}
+
