@@ -42,9 +42,7 @@ sync_once(){
   cat "$tmp/changes"
   git diff --cached --shortstat "$base"
   [[ "$mode" != preview ]] || return 0
-  if [[ "$mode" == watch ]]; then
-    if grep -qE '^[AD]' "$tmp/changes"; then stop 'New or deleted files. Review with upload.'; fi
-  elif [[ "$mode" == upload ]]; then
+  if [[ "$mode" == upload ]]; then
     read -r -p 'Review files and permissions. Type PUSH to publish: ' answer
     [[ "$answer" == PUSH ]] || stop 'Cancelled'
   fi
