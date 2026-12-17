@@ -55,5 +55,5 @@ sync_once(){
 }
 sync_once
 if [[ "$mode" == watch ]]; then
-  while sleep 300; do sync_once; done
+  while sleep 86400; do sync_once; done
 fi
