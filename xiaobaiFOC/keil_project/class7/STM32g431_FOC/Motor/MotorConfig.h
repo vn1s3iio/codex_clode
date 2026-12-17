@@ -8,7 +8,7 @@
 #define DCBUSVALUE 12.0f  		//母线电压值
 #define ENCODER 2         		//编码器选择  0霍尔 1旋变 2绝对值(spi)
 #define PluseNum 16384 				//2000 //1024  //编码器单圈脉冲数
-#define TETA_MODE  0 					//角度给定  0 角度自增  1编码器闭环 2固定位置 
+#define TETA_MODE  2 					//角度给定  0 角度自增  1编码器闭环 2固定位置 
 
 
 #define CURRENTOVER_MAX 4.0f	//软件过流电流

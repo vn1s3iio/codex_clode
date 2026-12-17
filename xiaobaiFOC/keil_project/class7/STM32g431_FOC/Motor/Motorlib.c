@@ -12,6 +12,7 @@ THETA_s theta_s;
 SCOPE_s scope_s;
 SPEED_s speed_s;
 POSITION_s position_s;
+PARASET_s paraset_s;
 
 int16_t DATATABLE[30];
 float reserve = 0.0f;  //±£¡Ù reserve;

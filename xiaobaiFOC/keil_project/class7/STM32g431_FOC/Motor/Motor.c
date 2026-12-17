@@ -44,6 +44,10 @@ void parameter_init(void)
 	
 		data_Arr16[29] =  &motorflag_s.version;
 		
+		fdata_Arr[0] = (float *)&paraset_s.openloop_Udref;    //开环ud
+	  fdata_Arr[1] = (float *)&paraset_s.openloop_Uqref;		//开环uq
+		fdata_Arr[2] = (float *)&paraset_s.openloop_Idref;    //开环id
+	  fdata_Arr[3] = (float *)&paraset_s.openloop_Iqref;
 		fdata_Arr[10] = &theta_s.TetaInc;
 
 }

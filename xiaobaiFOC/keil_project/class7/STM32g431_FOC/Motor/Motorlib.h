@@ -1,5 +1,19 @@
 #include "main.h"
 
+
+//外部给定参数结构体
+typedef struct __PARASET
+{
+	int32_t Postionloopref;  //累计旋机械角度（°）
+	float speedloopref;
+	float openloop_Idref;
+	float openloop_Iqref;
+	float openloop_Udref;
+	float openloop_Uqref;	
+	
+}PARASET_s;
+extern PARASET_s paraset_s;
+
 //MotolFlag
 typedef struct __MOTORFLAG
 {
