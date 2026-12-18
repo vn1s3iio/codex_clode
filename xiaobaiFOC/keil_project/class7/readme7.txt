@@ -9,7 +9,9 @@ CubeMx：无新配置
 普通任务主循环：MainLoop()
 新增函数：ThetaPro()  //给定电机角度/频率模式    0 角度自增  1编码器闭环 2固定位置
 		  SVPWM()   //调制PWM的CCR时间（taon,tbon,tcon），形成不同电压矢量（abc三相）
-
+                  PWM_Enable()
+		  Set_SVPWM_Compare
+		  PWM_DisEnable()
 
 
 总结：SVPWM工作流程

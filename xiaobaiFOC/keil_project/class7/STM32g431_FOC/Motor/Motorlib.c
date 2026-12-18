@@ -33,7 +33,7 @@ void Adcpro(ADCVALUE_s *adcvalue,CURRENT_s *current,MOTORFLAG_s *motorflag ,uint
 		adcvalue->Iu_Sample = -Iraw[0];  //反向，一般电流取流入电机方向为正
     adcvalue->Iv_Sample = -Iraw[1];
     adcvalue->Iw_Sample = -Iraw[2];	
-		//ADC系数转化（12位ADC4096）
+		//ADC系数转化（12位ADC4096）,数字量换算成电流值
 		adcvalue->Iu = ((float)adcvalue->Iu_Sample*3.3f/4096-adcvalue->adc_refer)*adcvalue->gain_cur;
 		adcvalue->Iv = ((float)adcvalue->Iv_Sample*3.3f/4096-adcvalue->adc_refer)*adcvalue->gain_cur;
 		adcvalue->Iw = ((float)adcvalue->Iw_Sample*3.3f/4096-adcvalue->adc_refer)*adcvalue->gain_cur;	

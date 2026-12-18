@@ -22,7 +22,7 @@ void parameter_init(void)
 		motorflag_s.version = VERSION;    // 新增	
 		motorflag_s.Theta_mode = TETA_MODE;   //角度给定  0 角度自增  1编码器闭环 2固定位置
 
-		adcvalue_s.adc_refer = ADCREFER;    //adc电流0参考值偏移量
+		adcvalue_s.adc_refer = ADCREFER;    //adc电流0参考值偏移量，用于Adcpro()
 		adcvalue_s.gain_cur = ADCCURGAIN;   //uvw电流增益
 		adcvalue_s.gain_udc = ADCUDCGAIN;   //udc母线增益
 	
