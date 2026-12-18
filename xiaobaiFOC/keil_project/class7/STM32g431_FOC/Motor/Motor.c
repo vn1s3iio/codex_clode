@@ -33,9 +33,9 @@ void parameter_init(void)
 		scope_s.scope4 = SCOPEGROUP4;
 	
 		//定义对应关系，上位机读取到data_Arr16的数字，在comm.c里解码，即*data_Arr16[index] = value1;再传给motorflag_s.Theta_mode
-		data_Arr16[2] = &motorflag_s.Theta_mode;
+		data_Arr16[2] = &motorflag_s.Theta_mode;    //角度给定模式
 
-		data_Arr16[10] = &theta_s.CountTeta;
+		data_Arr16[10] = &theta_s.CountTeta;     
 	
 		data_Arr16[20] = &scope_s.scope1;    //绑定上位机示波器通道选择参数的地址，示波器通道选择
 		data_Arr16[21] = &scope_s.scope2;
@@ -63,6 +63,14 @@ void motor_control(void)
 		ThetaPro(&theta_s,&motorflag_s);
 //		//park变换
 //		Park_abctodq(&current_s,&theta_s);
+	
+	if(motorflag_s.Conrorl_mode == 1)//电压给定
+		{
+//			SpeedLoopInit(&speed_s);
+//			CurLoopInit(&current_s);
+			current_s.Ud = paraset_s.openloop_Udref;   //电压给定值传递
+			current_s.Uq = paraset_s.openloop_Uqref;
+		}
 	
 	//=================SVPWM调制===================================					
 			SVPWM(&current_s,&theta_s,PWM_PERIOD,&epwm_s);

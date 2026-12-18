@@ -120,7 +120,7 @@ typedef struct __THETA
 	int16_t OldTheta;    //上一个周期脉冲数记录
 	int16_t NewTheta;    //本周期脉冲数记录
 	int16_t ThetacountInc;    //周期内脉冲数增量	
-	int16_t CountTeta;	
+	int16_t CountTeta;	    //给定固定电角度
 	
 	int16_t Sin_Teta;    // 正弦值
 	int16_t Cos_Teta;    // 余弦值
