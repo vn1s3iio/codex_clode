@@ -107,19 +107,15 @@ T_2=\frac{\sqrt{3}T_s}{U_{dc}}U\sin(\varphi-60^\circ)
 \left(\frac{U_\beta}{2}-\frac{\sqrt{3}U_\alpha}{2}\right)
 ```
 
-```math
-=\frac{T_s}{2U_{dc}}\left(-3U_\alpha+\sqrt{3}U_\beta\right)
-```
-
 **六扇区最终公式**　每行的两个矢量依次对应 T₁、T₂。直接代入横纵分量、母线电压和周期即可。
 
 | 扇区 | T₁ | T₂ |
 |---|---|---|
-| Ⅰ　0°～60°<br>V₁、V₂ | $\frac{T_s}{2U_{dc}}(3U_\alpha-\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(2\sqrt{3}U_\beta)$ |
-| Ⅱ　60°～120°<br>V₂、V₃ | $\frac{T_s}{2U_{dc}}(3U_\alpha+\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(-3U_\alpha+\sqrt{3}U_\beta)$ |
-| Ⅲ　120°～180°<br>V₃、V₄ | $\frac{T_s}{2U_{dc}}(2\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(-3U_\alpha-\sqrt{3}U_\beta)$ |
-| Ⅳ　180°～240°<br>V₄、V₅ | $\frac{T_s}{2U_{dc}}(-3U_\alpha+\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(-2\sqrt{3}U_\beta)$ |
-| Ⅴ　240°～300°<br>V₅、V₆ | $\frac{T_s}{2U_{dc}}(-3U_\alpha-\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(3U_\alpha-\sqrt{3}U_\beta)$ |
-| Ⅵ　300°～360°<br>V₆、V₁ | $\frac{T_s}{2U_{dc}}(-2\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(3U_\alpha+\sqrt{3}U_\beta)$ |
+| Ⅰ　0°～60°<br>V₁、V₂ | $\frac{\sqrt{3}T_s}{U_{dc}}\left(\frac{\sqrt{3}U_\alpha}{2}-\frac{U_\beta}{2}\right)$ | $\frac{\sqrt{3}T_s}{U_{dc}}U_\beta$ |
+| Ⅱ　60°～120°<br>V₂、V₃ | $\frac{\sqrt{3}T_s}{U_{dc}}\left(\frac{\sqrt{3}U_\alpha}{2}+\frac{U_\beta}{2}\right)$ | $\frac{\sqrt{3}T_s}{U_{dc}}\left(\frac{U_\beta}{2}-\frac{\sqrt{3}U_\alpha}{2}\right)$ |
+| Ⅲ　120°～180°<br>V₃、V₄ | $\frac{\sqrt{3}T_s}{U_{dc}}U_\beta$ | $\frac{\sqrt{3}T_s}{U_{dc}}\left(-\frac{\sqrt{3}U_\alpha}{2}-\frac{U_\beta}{2}\right)$ |
+| Ⅳ　180°～240°<br>V₄、V₅ | $\frac{\sqrt{3}T_s}{U_{dc}}\left(\frac{U_\beta}{2}-\frac{\sqrt{3}U_\alpha}{2}\right)$ | $-\frac{\sqrt{3}T_s}{U_{dc}}U_\beta$ |
+| Ⅴ　240°～300°<br>V₅、V₆ | $\frac{\sqrt{3}T_s}{U_{dc}}\left(-\frac{\sqrt{3}U_\alpha}{2}-\frac{U_\beta}{2}\right)$ | $\frac{\sqrt{3}T_s}{U_{dc}}\left(\frac{\sqrt{3}U_\alpha}{2}-\frac{U_\beta}{2}\right)$ |
+| Ⅵ　300°～360°<br>V₆、V₁ | $-\frac{\sqrt{3}T_s}{U_{dc}}U_\beta$ | $\frac{\sqrt{3}T_s}{U_{dc}}\left(\frac{\sqrt{3}U_\alpha}{2}+\frac{U_\beta}{2}\right)$ |
 
 零矢量作用时间为 T₀ = Ts − T₁ − T₂。若 T₀ < 0，目标超出六边形，按 Ts / (T₁ + T₂) 等比例缩短两段时间，令 T₀ = 0。
