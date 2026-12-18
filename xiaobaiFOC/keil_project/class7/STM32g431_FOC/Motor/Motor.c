@@ -22,6 +22,10 @@ void parameter_init(void)
 		motorflag_s.version = VERSION;    // 新增	
 		motorflag_s.Theta_mode = TETA_MODE;   //角度给定  0 角度自增  1编码器闭环 2固定位置
 
+		adcvalue_s.adc_refer = ADCREFER;    //adc电流0参考值偏移量
+		adcvalue_s.gain_cur = ADCCURGAIN;   //uvw电流增益
+		adcvalue_s.gain_udc = ADCUDCGAIN;   //udc母线增益
+	
 	  theta_s.OnePulseNum = PluseNum;  // 编码器一圈的计数值
     theta_s.MotorPn = Pn;            // 电机极对数
 	  theta_s.CountTeta = 0;  						  //固定绝对角度
@@ -35,7 +39,7 @@ void parameter_init(void)
 		//定义对应关系，上位机读取到data_Arr16的数字，在comm.c里解码，即*data_Arr16[index] = value1;再传给motorflag_s.Theta_mode
 		data_Arr16[2] = &motorflag_s.Theta_mode;    //角度给定模式
 
-		data_Arr16[10] = &theta_s.CountTeta;     
+		data_Arr16[10] = &theta_s.CountTeta;     //给定固定电角度
 	
 		data_Arr16[20] = &scope_s.scope1;    //绑定上位机示波器通道选择参数的地址，示波器通道选择
 		data_Arr16[21] = &scope_s.scope2;
@@ -49,6 +53,14 @@ void parameter_init(void)
 		fdata_Arr[2] = (float *)&paraset_s.openloop_Idref;    //开环id
 	  fdata_Arr[3] = (float *)&paraset_s.openloop_Iqref;
 		fdata_Arr[10] = &theta_s.TetaInc;
+		
+		//下位机上传监控数据,只读数据绑定,转化位32位整数给上位机显示	
+		i32OnlyRead_Arr[0] = (int32_t *)&Monitor_s.Motor_Bit16;
+		i32OnlyRead_Arr[1] = (int32_t *)&Monitor_s.Conrorl_mode;
+		i32OnlyRead_Arr[2] = (int32_t *)&Monitor_s.Theta_mode;
+		i32OnlyRead_Arr[3] = (int32_t *)&Monitor_s.Uref; 
+		i32OnlyRead_Arr[4] = (int32_t *)&Monitor_s.Iact; 
+		i32OnlyRead_Arr[5] = (int32_t *)&Monitor_s.Speedact; 
 
 }
 
@@ -64,25 +76,21 @@ void motor_control(void)
 //		//park变换
 //		Park_abctodq(&current_s,&theta_s);
 	
-	if(motorflag_s.Conrorl_mode == 1)//电压给定
-		{
-//			SpeedLoopInit(&speed_s);
-//			CurLoopInit(&current_s);
+	//=================SVPWM调制===================================					
 			current_s.Ud = paraset_s.openloop_Udref;   //电压给定值传递
 			current_s.Uq = paraset_s.openloop_Uqref;
-		}
-	
-	//=================SVPWM调制===================================					
-			SVPWM(&current_s,&theta_s,PWM_PERIOD,&epwm_s);
+
+	// SVPWM计算互补PWM的通断时间
+	SVPWM(&current_s,&theta_s,PWM_PERIOD,&epwm_s);
 	
 	//motorflag_s.Motor_EnableFlag = 1;
 			if((motorflag_s.Key_EnPWM == 1||motorflag_s.Zero_EnPWM)&&(motorflag_s.Motor_EnableFlag == 1))  //判断是否打开PWM
 			{
 				if(motorflag_s.ERR_OVERCURRENT == 0)
 				{
-					PWM_Enable();
+					PWM_Enable();    //允许G431的PWM信号通过驱动芯片控制MOS管，双重保护
 					Set_SVPWM_Compare(epwm_s.epwm1,epwm_s.epwm2,epwm_s.epwm3);
-					Motor_Bit16.bits.RUN = 1;
+//					Motor_Bit16.bits.RUN = 1;   //主要用于向上位机反馈运行状态
 				}
 				else//软件过流封驱动
 				{

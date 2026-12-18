@@ -117,7 +117,7 @@ void ScopeCommPro(void)
 	Scope_buff[84] = tmp1>>8;
 	Scope_buff[85] = tmp1;
 	Scope_buff[86] = tmp2>>8;
-	Scope_buff[87] = tmp2;//这里轮询采集状态量	
+	Scope_buff[87] = tmp2;//这里轮询采集状态量，传给上位机监测
 	
 	Scope_buff[88] = 0x33;  //数据包尾
 	Scope_buff[89] = 0x44;
