@@ -51,69 +51,123 @@
 
 ![第一扇区的水平与竖直投影](images/axes.png)
 
-| 分量 | 通用公式 | 24 V 母线 |
-|---|---|---:|
-| V₁ 水平 | 2 × Udc / 3 | 16 V |
-| V₁ 竖直 | 0 | 0 V |
-| V₂ 水平 | Udc / 3 | 8 V |
-| V₂ 竖直 | Udc / √3 | 13.856 V |
+24 V 母线下，V₁ = (16, 0) V，V₂ = (8, 8√3) V。目标的横、纵分量分别为 10 cos 20° 和 10 sin 20°。
 
-**① 竖直方向只有 V₂ 出力。** 目标高度 = 10 × sin 20° ≈ 3.420 V。
+**① 看高度。只有 V₂ 能把箭头往上抬。**
 
-Uβ × Ts = (Udc / √3) × T₂
+```math
+U_\beta T_s = \frac{U_{dc}}{\sqrt{3}}T_2
+```
 
-**T₂ = (√3 × Ts / Udc) × Uβ**
+```math
+\boxed{T_2=\frac{\sqrt{3}\,T_s}{U_{dc}}U_\beta}
+```
 
-T₂ = 100 × 3.420 / 13.856 ≈ **24.68 μs**
+```math
+T_2=\frac{100\times10\sin20^\circ}{8\sqrt{3}}\approx24.68\,\mu s
+```
 
-**② 水平方向先扣掉 V₂ 的贡献。** 目标水平分量 = 10 × cos 20° ≈ 9.397 V。V₂ 已贡献 8 × 24.68 / 100 ≈ 1.97 V。
+**② 看宽度。扣掉 V₂ 向右的贡献，剩下的由 V₁ 补足。**
 
-Uα × Ts = (2Udc / 3) × T₁ + (Udc / 3) × T₂
+```math
+U_\alpha T_s = \frac{2U_{dc}}{3}T_1+\frac{U_{dc}}{3}T_2
+```
 
-T₁ = (3 × Ts × Uα / Udc − T₂) / 2，代入上面的 T₂ 得
+```math
+T_1=\frac{3U_\alpha T_s}{2U_{dc}}-\frac{T_2}{2}
+```
 
-**T₁ = (√3 × Ts / Udc) × (√3/2 × Uα − Uβ/2)**
+代入上面的 T₂，提取和 T₂ 相同的系数。
 
-T₁ = (100 × 9.397 − 8 × 24.68) / 16 ≈ **46.39 μs**
+```math
+\boxed{T_1=\frac{\sqrt{3}\,T_s}{U_{dc}}
+\left(\frac{\sqrt{3}}{2}U_\alpha-\frac{1}{2}U_\beta\right)}
+```
 
-**③ 零矢量补足周期。** T₀ = 100 − 46.39 − 24.68 = **28.93 μs**。
+```math
+T_1=\frac{100\times10\cos20^\circ-8T_2}{16}\approx46.39\,\mu s
+```
+
+**③ 零矢量补足周期。** T₀ = Ts − T₁ − T₂ ≈ **28.93 μs**。
 
 ![三段累计作用时间](images/time.png)
 
-## 4　六扇区公式与 class7 对照
+## 4　从公式读懂 class7 的 switch
 
-**Va、Vb、Vc 从哪来？** 设目标矢量幅值为 U、方向为 φ，Uα = U cos φ，Uβ = U sin φ。令 K = √3 × U × Ts / Udc。
+**第一步，把公共系数算一次。** 第 3 节用 Ts 算时间。代码换成 N = `pwm_count` 算计数值，x、y 对应反 Park 后的 `Ualfa`、`Ubeta`。
 
-每个扇区内，T₁ 对应起始边，T₂ 对应终止边。设 θ 为 φ 减去扇区起始角，则 T₁ = K sin(60° − θ)，T₂ = K sin θ。
+```math
+x=\frac{\sqrt{3}\,N}{U_{dc}}U_\alpha
+\qquad
+y=\frac{\sqrt{3}\,N}{U_{dc}}U_\beta
+```
 
-以第一扇区为例，把角度展开就能得到第 3 节的公式。
+**第二步，看第一扇区。** 把 x、y 代入第 3 节的结果，就能认出 `case 3`。
 
-> T₁ = K sin(60° − φ)<br>
-> = K (sin 60° × cos φ − cos 60° × sin φ)<br>
-> = (√3 × Ts / Udc) × (√3/2 × Uα − Uβ/2)
+```math
+\begin{aligned}
+t_1&=\frac{\sqrt{3}}{2}x-\frac{1}{2}y=\mathrm{Vb}\\[5pt]
+t_2&=y=\mathrm{Va}
+\end{aligned}
+```
 
-六个扇区展开后只剩三种投影及其相反数。代码把公共系数提前乘进了坐标，**用 pwm_count 代替 Ts，结果就从时间换成了计数值**。
+**第三步，展开其他扇区。** 设 φ 为目标方向，θ 为从本扇区起始边量起的角度。起始边和终止边的作用时间分别为
 
-- x = `Ualfa` ≈ (√3 × pwm_count / Udc) × Uα
-- y = `Ubeta` ≈ (√3 × pwm_count / Udc) × Uβ
+```math
+\begin{aligned}
+K&=\frac{\sqrt{3}\,U T_s}{U_{dc}}\\
+T_1&=K\sin(60^\circ-\theta)\\
+T_2&=K\sin\theta
+\end{aligned}
+```
 
-| 角度展开前（时间） | 展开并定标后（计数） |
-|---|---|
-| K sin φ | **Va** = y |
-| K sin(60° − φ) | **Vb** = 0.866025x − 0.5y |
-| K sin(φ − 120°) | **Vc** = −0.866025x − 0.5y |
+例如第三扇区从 120° 开始，展开 T₂ 就得到 `Vc` 的两个系数。
 
-`0x0ddb / 4096` ≈ 0.866，取自 √3/2。`Ubeta >> 1` 计算 y 的一半。定点运算会有取整误差。
+```math
+\begin{aligned}
+\sin(\varphi-120^\circ)
+&=\sin\varphi\cos120^\circ-\cos\varphi\sin120^\circ\\
+&=-\frac12\sin\varphi-\frac{\sqrt3}{2}\cos\varphi
+\end{aligned}
+```
 
-**按 Motorlib.c 的 switch 顺序查表。** Ⅱ、Ⅳ、Ⅵ 中，代码先用终止边再用起始边，所以 `t1` 对应 T₂，`t2` 对应 T₁。
+六个扇区只需算三次投影，再按表取正负。
 
-| 扇区与 φ | case | t1（矢量） | t2（矢量） |
-|---|---:|---|---|
-| Ⅰ 0°～60° | 3 | Vb = 0.866x − 0.5y（V₁） | Va = y（V₂） |
-| Ⅱ 60°～120° | 1 | −Vb = −0.866x + 0.5y（V₃） | −Vc = 0.866x + 0.5y（V₂） |
-| Ⅲ 120°～180° | 5 | Va = y（V₃） | Vc = −0.866x − 0.5y（V₄） |
-| Ⅳ 180°～240° | 4 | −Va = −y（V₅） | −Vb = −0.866x + 0.5y（V₄） |
-| Ⅴ 240°～300° | 6 | Vc = −0.866x − 0.5y（V₅） | Vb = 0.866x − 0.5y（V₆） |
-| Ⅵ 300°～360° | 2 | −Vc = 0.866x + 0.5y（V₁） | −Va = −y（V₆） |
+```math
+\boxed{\begin{aligned}
+\mathrm{Va}&=\phantom{-}y\\[5pt]
+\mathrm{Vb}&=\phantom{-}\frac{\sqrt3}{2}x-\frac12 y\\[5pt]
+\mathrm{Vc}&=-\frac{\sqrt3}{2}x-\frac12 y
+\end{aligned}}
+```
 
-T₀ = Ts − T₁ − T₂。若 T₀ < 0，将 T₁、T₂ 同乘 Ts / (T₁ + T₂)，再令 T₀ = 0。
+代码用 `(x * 0x0ddb) >> 12` 近似计算 √3 x / 2，用 `y >> 1` 计算 y / 2。
+
+| 扇区 | case | t1（矢量） | t2（矢量） | A、B、C 比较值顺序 |
+|---|---:|---|---|---|
+| Ⅰ 0°～60° | 3 | Vb（V₁） | Va（V₂） | a, b, c |
+| Ⅱ 60°～120° | 1 | −Vb（V₃） | −Vc（V₂） | b, a, c |
+| Ⅲ 120°～180° | 5 | Va（V₃） | Vc（V₄） | c, a, b |
+| Ⅳ 180°～240° | 4 | −Va（V₅） | −Vb（V₄） | c, b, a |
+| Ⅴ 240°～300° | 6 | Vc（V₅） | Vb（V₆） | b, c, a |
+| Ⅵ 300°～360° | 2 | −Vc（V₁） | −Va（V₆） | a, c, b |
+
+Ⅱ、Ⅳ、Ⅵ 按开关顺序先用终止边，所以代码的 `t1` 对应 T₂，`t2` 对应 T₁。
+
+若 t₁ + t₂ > N，先将两者同乘 N / (t₁ + t₂)。表中的 a、b、c 分别是 `taon`、`tbon`、`tcon`。
+
+```math
+a=\frac{N-t_1-t_2}{2},\quad b=a+t_1,\quad c=b+t_2
+```
+
+**跨过 60° 时，A、B 怎么交换先后？** 从 59° 靠近 60°，V₁ 的时间缩到零，a 和 b 重合。越过 60° 后，V₃ 的时间从零增加，B 相开始先于 A 相切换。
+
+```text
+         59°        60°        61°
+case      3          |          1
+A相       a    →    a=b    →    b
+B相       b    →    a=b    →    a
+C相       c    →     c     →    c
+```
+
+边界处只有 V₂ 和零矢量参与合成。实际代码按定点取整后的正负选 case。
