@@ -76,6 +76,21 @@ void MainLoop(void)
 /***********************************************************************/
 
 
+/*****************  class7 PWM使能引脚控制 **********************/
+void PWM_Enable(void)
+{
+	//打开PWM
+	HAL_GPIO_WritePin(PWNEN_GPIO_Port, PWNEN_Pin, GPIO_PIN_SET);
+	//HAL_GPIO_WritePin(GPIOG, GPIO_PIN_12, GPIO_PIN_RESET);  //使能为0	
+}
+
+void PWM_DisEnable(void)
+{	
+	 //关闭PWM
+	//HAL_GPIO_WritePin(GPIOG, GPIO_PIN_12, GPIO_PIN_SET);  //失能为1
+	HAL_GPIO_WritePin(PWNEN_GPIO_Port, PWNEN_Pin, GPIO_PIN_RESET);
+}
+
 /********************************class5*********************************/
 //编码器中断回调
 void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)//IC：捕获，进入中断
@@ -215,7 +230,7 @@ void KeyPro(void)
 /**************************EPWM******************************/
 void Set_SVPWM_Compare(int16_t c1,int16_t c2,int16_t c3)
 {
-	__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_1,c1);   //pwm1比较值
+	__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_1,c1);   //epwm_s.epwm1 → CCR1 → A相PWM
 	__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_2,c2);		//pwm2比较值
 	__HAL_TIM_SET_COMPARE(&htim1,TIM_CHANNEL_3,c3);		//pwm3比较值
 }
