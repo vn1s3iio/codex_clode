@@ -2,6 +2,28 @@
 
 2026-12-18 · [返回原理](README.md) · [学习总览](../00-overview/README.md) · [class7 源码](../../xiaobaiFOC/keil_project/class7/STM32g431_FOC/Motor/Motorlib.c#L298)
 
+```mermaid
+flowchart TD
+    A["给定 Ud、Uq 和电角度 θ"] --> B["电压定标 → Udref、Uqref"]
+    B --> C["按 θ 反 Park 变换<br/>得到 Ualpha、Ubeta"]
+    C --> D["计算投影 Va、Vb、Vc<br/>根据正负判断扇区"]
+    D --> E["选出相邻两个有效矢量<br/>计算作用时间 t1、t2"]
+    E --> F["过调制时等比例缩短 t1、t2<br/>剩余时间平分给两个零矢量"]
+    F --> G["累计得到三个切换时刻<br/>taon、tbon、tcon"]
+    G --> H["按扇区分配 epwm1、epwm2、epwm3<br/>输出使能后写入 CCR1、CCR2、CCR3"]
+    H --> I["TIM1 产生三对互补 PWM<br/>控制各桥臂上下管的通断时间"]
+    I --> J["三相绕组的周期平均电压<br/>合成目标电压矢量"]
+    J -->|"Ud、Uq 不变，θ 固定"| K["电压矢量方向固定<br/>PWM 仍在开关"]
+    J -->|"Ud、Uq 不变，θ 匀速递增"| L["三相平均电压按正弦规律变化<br/>合成旋转电压矢量"]
+    L --> M["三相电流产生旋转磁场<br/>电磁转矩驱动转子"]
+    classDef math fill:#eaf2ff,stroke:#4673b7,color:#142d54
+    classDef power fill:#fff4dc,stroke:#ba8121,color:#603e05
+    classDef motor fill:#e2f7ef,stroke:#16856c,color:#084938
+    class A,B,C,D,E,F,G math
+    class H,I power
+    class J,K,L,M motor
+```
+
 **目标：在 12 V 母线上合成 0.5 V ∠30° 的平均电压矢量。**
 
 ```c
