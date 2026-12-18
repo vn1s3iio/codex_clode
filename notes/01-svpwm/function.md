@@ -27,6 +27,13 @@ SVPWM(&current_s, &theta_s, PWM_PERIOD, &epwm_s);
 \frac{\sqrt{3}N}{U_{dc}}
 ```
 
+两个轴使用同一系数，方向保持不变。
+```math
+U_{d,ref}=\frac{\sqrt{3}N}{U_{dc}}U_d
+\qquad
+U_{q,ref}=\frac{\sqrt{3}N}{U_{dc}}U_q
+```
+
 代入母线电压 12 V 和 N = 8400，截去小数部分。
 
 ```c
@@ -36,7 +43,23 @@ Uqref = 0;
 
 ## 2　反 Park 变换 → Ualfa、Ubeta
 
-把 d 轴上的矢量分解到水平 α 轴和竖直 β 轴。Uqref 为零，只剩余弦项和正弦项。`>> 12` 抵消正余弦放大的 4096 倍。
+θ 是从 α 轴逆时针转到 d 轴的电角度。反 Park 变换把旋转坐标系下的电压分解到固定的 α、β 轴。
+```math
+\begin{aligned}
+U_\alpha &= U_d\cos\theta-U_q\sin\theta\\
+U_\beta  &= U_d\sin\theta+U_q\cos\theta
+\end{aligned}
+```
+
+本例 Uq = 0，代入 0.5 V 和 30°，得到以伏特为单位的目标分量。
+```math
+\begin{aligned}
+U_\alpha &= \frac{1}{2}\cos30^\circ=\frac{\sqrt{3}}{4}\,\mathrm{V}\\
+U_\beta &= \frac{1}{2}\sin30^\circ=\frac{1}{4}\,\mathrm{V}
+\end{aligned}
+```
+
+代码把同一组公式用于已定标的 Udref、Uqref，得到计数尺度下的 Ualfa、Ubeta。`>> 12` 抵消正余弦放大的 4096 倍。
 
 ```c
 Ualfa = (606 * 3547) >> 12;  // 524
@@ -75,7 +98,13 @@ sector = A + (B << 1) + (C << 2);  // 1 + 2 + 0 = 3
 
 ## 5　第一次 switch → 两个矢量各用多久
 
-30° 在 V₁（0°）和 V₂（60°）正中间。对照第一扇区公式，T₁ 的投影是 Vb，T₂ 的投影是 Va。
+30° 在 V₁（0°）和 V₂（60°）正中间。把原理篇的作用时间换成计数值，两段应当等长。
+```math
+\begin{aligned}
+t_1 &= \frac{T_1}{T_s}N=\frac{\sqrt{3}}{2}x-\frac{y}{2}=V_b\\
+t_2 &= \frac{T_2}{T_s}N=y=V_a
+\end{aligned}
+```
 
 ```c
 case 3:
@@ -89,6 +118,13 @@ case 3:
 ## 6　累计作用时间 → 三个切换时刻
 
 定时器向上计数时，先用一半零矢量时间，再依次加上 t1 和 t2。
+```math
+\begin{aligned}
+t_{aon}&=\frac{N-t_1-t_2}{2}\\
+t_{bon}&=t_{aon}+t_1\\
+t_{con}&=t_{bon}+t_2
+\end{aligned}
+```
 
 ```c
 taon = (8400 - 302 - 302) >> 1;  // 3898
@@ -126,7 +162,16 @@ case 3:
 
 ## 8　用三相电压核对目标
 
-[本工程的 PWM2 配置](../../xiaobaiFOC/keil_project/class7/STM32g431_FOC/Src/tim.c) 下，理想主通道占空比为 1 − CCR / 8400。桥臂平均电压等于占空比乘 12 V。按原理第 1 节，三相平均值为 6 V，减去它就得到绕组电压。
+[本工程的 PWM2 配置](../../xiaobaiFOC/keil_project/class7/STM32g431_FOC/Src/tim.c) 下，以 A 相为例，先算主通道占空比，再减去中性点电压。
+```math
+\begin{aligned}
+D_A &= 1-\frac{\mathrm{CCR}_1}{N}\\
+U_N &= U_{dc}\frac{D_A+D_B+D_C}{3}\\
+U_A &= U_{dc}D_A-U_N
+\end{aligned}
+```
+
+本例中性点平均电压为 6 V。B、C 相同理。
 
 | 相 | CCR | 桥臂平均电压 | 绕组平均电压 |
 |---|---:|---:|---:|
