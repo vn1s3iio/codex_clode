@@ -92,82 +92,34 @@ T_1=\frac{100\times10\cos20^\circ-8T_2}{16}\approx46.39\,\mu s
 
 ![三段累计作用时间](images/time.png)
 
-## 4　从公式读懂 class7 的 switch
+## 4　六扇区作用时间公式
 
-**第一步，把公共系数算一次。** 第 3 节用 Ts 算时间。代码换成 N = `pwm_count` 算计数值，x、y 对应反 Park 后的 `Ualfa`、`Ubeta`。
+从 α 轴正方向逆时针量角。**T₁ 对应扇区起始边，T₂ 对应终止边。** 例如第二扇区由 V₂（60°）和 V₃（120°）合成。
 
-```math
-x=\frac{\sqrt{3}\,N}{U_{dc}}U_\alpha
-\qquad
-y=\frac{\sqrt{3}\,N}{U_{dc}}U_\beta
-```
-
-**第二步，看第一扇区。** 把 x、y 代入第 3 节的结果，就能认出 `case 3`。
+设目标矢量幅值为 U、方向为 φ，横纵分量分别为 Uα = U cos φ、Uβ = U sin φ。以第二扇区的 T₂ 为例，展开角度得
 
 ```math
-\begin{aligned}
-t_1&=\frac{\sqrt{3}}{2}x-\frac{1}{2}y=\mathrm{Vb}\\[5pt]
-t_2&=y=\mathrm{Va}
-\end{aligned}
+T_2=\frac{\sqrt{3}T_s}{U_{dc}}U\sin(\varphi-60^\circ)
 ```
-
-**第三步，展开其他扇区。** 设 φ 为目标方向，θ 为从本扇区起始边量起的角度。起始边和终止边的作用时间分别为
 
 ```math
-\begin{aligned}
-K&=\frac{\sqrt{3}\,U T_s}{U_{dc}}\\
-T_1&=K\sin(60^\circ-\theta)\\
-T_2&=K\sin\theta
-\end{aligned}
+=\frac{\sqrt{3}T_s}{U_{dc}}
+\left(\frac{U_\beta}{2}-\frac{\sqrt{3}U_\alpha}{2}\right)
 ```
-
-例如第三扇区从 120° 开始，展开 T₂ 就得到 `Vc` 的两个系数。
 
 ```math
-\begin{aligned}
-\sin(\varphi-120^\circ)
-&=\sin\varphi\cos120^\circ-\cos\varphi\sin120^\circ\\
-&=-\frac12\sin\varphi-\frac{\sqrt3}{2}\cos\varphi
-\end{aligned}
+=\frac{T_s}{2U_{dc}}\left(-3U_\alpha+\sqrt{3}U_\beta\right)
 ```
 
-六个扇区只需算三次投影，再按表取正负。
+**六扇区最终公式**　每行的两个矢量依次对应 T₁、T₂。直接代入横纵分量、母线电压和周期即可。
 
-```math
-\boxed{\begin{aligned}
-\mathrm{Va}&=\phantom{-}y\\[5pt]
-\mathrm{Vb}&=\phantom{-}\frac{\sqrt3}{2}x-\frac12 y\\[5pt]
-\mathrm{Vc}&=-\frac{\sqrt3}{2}x-\frac12 y
-\end{aligned}}
-```
+| 扇区 | T₁ | T₂ |
+|---|---|---|
+| Ⅰ　0°～60°<br>V₁、V₂ | $\frac{T_s}{2U_{dc}}(3U_\alpha-\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(2\sqrt{3}U_\beta)$ |
+| Ⅱ　60°～120°<br>V₂、V₃ | $\frac{T_s}{2U_{dc}}(3U_\alpha+\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(-3U_\alpha+\sqrt{3}U_\beta)$ |
+| Ⅲ　120°～180°<br>V₃、V₄ | $\frac{T_s}{2U_{dc}}(2\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(-3U_\alpha-\sqrt{3}U_\beta)$ |
+| Ⅳ　180°～240°<br>V₄、V₅ | $\frac{T_s}{2U_{dc}}(-3U_\alpha+\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(-2\sqrt{3}U_\beta)$ |
+| Ⅴ　240°～300°<br>V₅、V₆ | $\frac{T_s}{2U_{dc}}(-3U_\alpha-\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(3U_\alpha-\sqrt{3}U_\beta)$ |
+| Ⅵ　300°～360°<br>V₆、V₁ | $\frac{T_s}{2U_{dc}}(-2\sqrt{3}U_\beta)$ | $\frac{T_s}{2U_{dc}}(3U_\alpha+\sqrt{3}U_\beta)$ |
 
-代码用 `(x * 0x0ddb) >> 12` 近似计算 √3 x / 2，用 `y >> 1` 计算 y / 2。
-
-| 扇区 | case | t1（矢量） | t2（矢量） | A、B、C 比较值顺序 |
-|---|---:|---|---|---|
-| Ⅰ 0°～60° | 3 | Vb（V₁） | Va（V₂） | a, b, c |
-| Ⅱ 60°～120° | 1 | −Vb（V₃） | −Vc（V₂） | b, a, c |
-| Ⅲ 120°～180° | 5 | Va（V₃） | Vc（V₄） | c, a, b |
-| Ⅳ 180°～240° | 4 | −Va（V₅） | −Vb（V₄） | c, b, a |
-| Ⅴ 240°～300° | 6 | Vc（V₅） | Vb（V₆） | b, c, a |
-| Ⅵ 300°～360° | 2 | −Vc（V₁） | −Va（V₆） | a, c, b |
-
-Ⅱ、Ⅳ、Ⅵ 按开关顺序先用终止边，所以代码的 `t1` 对应 T₂，`t2` 对应 T₁。
-
-若 t₁ + t₂ > N，先将两者同乘 N / (t₁ + t₂)。表中的 a、b、c 分别是 `taon`、`tbon`、`tcon`。
-
-```math
-a=\frac{N-t_1-t_2}{2},\quad b=a+t_1,\quad c=b+t_2
-```
-
-**跨过 60° 时，A、B 怎么交换先后？** 从 59° 靠近 60°，V₁ 的时间缩到零，a 和 b 重合。越过 60° 后，V₃ 的时间从零增加，B 相开始先于 A 相切换。
-
-```text
-         59°        60°        61°
-case      3          |          1
-A相       a    →    a=b    →    b
-B相       b    →    a=b    →    a
-C相       c    →     c     →    c
-```
-
-边界处只有 V₂ 和零矢量参与合成。实际代码按定点取整后的正负选 case。
+零矢量作用时间为 T₀ = Ts − T₁ − T₂。若 T₀ < 0，目标超出六边形，按 Ts / (T₁ + T₂) 等比例缩短两段时间，令 T₀ = 0。
