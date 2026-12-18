@@ -210,6 +210,19 @@ typedef struct __POSITIONSTRUCT
 POSITION_s;
 extern POSITION_s position_s;
 
+//换算参数,下位机上传监控数据
+typedef struct
+{
+    int32_t Uref;          // 给定电压幅值
+    int32_t Iact;          // 实际电流幅值
+    int32_t Speedact;      // 实际转速
+    int32_t Motor_Bit16;   // 电机状态位
+    int32_t Conrorl_mode;  // 控制模式
+    int32_t Theta_mode;    // 角度模式
+
+} MONITOR_s;
+extern MONITOR_s Monitor_s;
+
 extern int32_t* i32OnlyRead_Arr[10];
 extern int16_t DATATABLE[30];
 extern int16_t* data_Arr16[30];

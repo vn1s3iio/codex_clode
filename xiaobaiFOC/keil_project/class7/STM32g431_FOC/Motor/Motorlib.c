@@ -13,10 +13,11 @@ SCOPE_s scope_s;
 SPEED_s speed_s;
 POSITION_s position_s;
 PARASET_s paraset_s;
+MONITOR_s Monitor_s;
 
 int16_t DATATABLE[30];
-float reserve = 0.0f;  //保留 reserve;
-int32_t* i32OnlyRead_Arr[10];  				//监控组
+float reserve = 0.0f;          //保留 reserve;
+int32_t* i32OnlyRead_Arr[10];  			  	//监控组
 
 int16_t* data_Arr16[30];//内部参数数组16位数据
 float* fdata_Arr[30];		//内部参数数组32位浮点
