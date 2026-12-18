@@ -1,0 +1,76 @@
+每日追踪 | 电机控制 | 2026-12-18
+（自动化任务「主题和论文追踪」，检索执行时间约 2026-12-18 18:40–19:00 北京时间）
+
+检索时间范围：优先最近 24 小时（北京时间 2026-12-17 19:00 至 2026-12-18 19:00）；相关条目不足时放宽至最近 7 天（2026-12-11 至 2026-12-18），放宽条目均在日期后注明。
+说明：以下标题、日期、要点与结论均来自检索所得的公开原文/摘要/新闻稿，未作推测；如某来源无法访问（如 IEEE Xplore、Web of Science 等订阅制数据库）则未纳入。
+
+一、新闻与动态（5 条）
+
+1. Motor-Control MCUs Support Load-Bearing Robotic Legs
+来源：Electronic Design
+日期：2026-12-17
+要点：报道面向机器人腿部等承重末端的电机控制 MCU，强调其可提供实时、确定性的关节级电机控制能力，用于满足机器人四肢的驱动需求。
+链接：https://www.electronicdesign.com/technologies/power/video/55425988/electronic-design-motor-control-mcus-support-load-bearing-robotic-legs
+
+2. Infineon introduces next-generation medium-voltage GaN portfolio with CoolGaN™ Transistor 100 V G5 for high efficiency power conversion
+来源：EEJournal（Infineon 新闻稿）
+日期：2026-12-17
+要点：英飞凌发布第五代 100 V CoolGaN G5，较上一代比导通电阻改善 40%，并集成肖特基二极管以提升高频功率变换的效率和鲁棒性，面向 AI 数据中心电源、机器人、电机控制等应用；器件典型 RDS(on) 1.3 mΩ、总栅电荷 15 nC、连续漏极电流 105 A，生产计划于 2027 年底过渡到 300 mm 晶圆。
+链接：https://www.eejournal.com/industry_news/infineon-introduces-next-generation-medium-voltage-gan-portfolio-with-coolgan-transistor-100-v-g5-for-high-efficiency-power-conversion/
+
+3. Knowles Introduces Next-Generation Cornell Dubilier Brand DCMG Series of Screw-Terminal Capacitors
+来源：EEJournal（Knowles 新闻稿）
+日期：2026-12-17
+要点：推出 DCMG 系列螺丝端子铝电解电容，CV 密度高于 DCMC 系列，面向变频器、工业电机驱动、逆变器、电源等母线储能与直流滤波应用；电压 6.3–500 Vdc、容量 120 µF–2.7 F，85°C 满载寿命 2000 小时。
+链接：https://www.eejournal.com/industry_news/knowles-introduces-next-generation-cornell-dubilier-brand-dcmg-series-of-screw-terminal-capacitors/
+
+4. Infineon launches EiceDRIVER™ gate drivers with integrated DESAT protection for industrial power conversion
+来源：EEJournal（Infineon 新闻稿）
+日期：2026-12-16（放宽到最近 7 天内）
+要点：发布两款 650 V 半桥栅极驱动 IC（2EDL2582F65 为 ±2.5 A，2EDL2504F65 为 +0.25/−0.5 A），称是业内首款在 PG-DSO-8 封装中集成 DESAT 短路保护的 650 V 半桥驱动；目标应用包括工业电机驱动、压缩机与逆变器，具备 55 ns 传播延迟、<10 ns 延迟匹配及 ±50 V/ns dV/dt 抗扰度。
+链接：https://www.eejournal.com/industry_news/infineon-launches-eicedriver-gate-drivers-with-integrated-desat-protection-for-industrial-power-conversion/
+
+5. PCIM India 2026: Gate Drivers, 6.5 kV Modules, and the Long Road to Indian Railways
+来源：Power Electronics News
+日期：2026-12-17
+要点：展后报道梳理铁路牵引逆变器用高压功率器件与栅极驱动：Dynex 的 3.3–6.5 kV IGBT 模块用于牵引逆变器/斩波器，Minebea 称其 4.5 kV 模块已用于印度铁路电力机车，Power Integrations 推出适配 4.5/6.5 kV 模块的 1SP0330V2M1R 驱动；Minebea 还称 3.3 kV SiC 模块已量产，但印度现场应用仍很少。
+链接：https://www.powerelectronicsnews.com/pcim-india-2026-gate-drivers-6-5-kv-modules-and-the-long-road-to-indian-railways/
+
+二、arXiv 新论文（5 篇）
+说明：最近 24 小时内未检索到直接聚焦 PMSM/FOC 的新提交，以下 5 篇均发布于最近 7 天内（2026-12-11 至 2026-12-15），属电机驱动/功率变换/执行器控制相邻主题，请按日期与相关性参考。
+
+1. A BiGaN CSI Drive with Modular Construction for a High-speed Motor
+作者：Devinda Molligoda, Nail Tosun, Xu Deng, Barrie Mecrow
+发布日期：2026-12-13
+arXiv 编号与链接：2612.20595 — https://arxiv.org/abs/2612.20595
+要点：针对高速电机驱动，提出一种采用单片双向 GaN（BiGaN）开关、可由两块相同单胞 PCB 模块化拼装的电流源逆变器（CSI）；经 Q3D 提取与双脉冲测试验证换流回路电感，将电感降至 2.8–4.3 nH，并演示驱动 100 W、100 krpm 的 PMSM。
+
+2. Asymmetric Auxiliary Resonant Commutated Pole Converter with Low Device Stress
+作者：Arnab Acharya, Vivek Thomas Chacko, Raja Ayyanar
+发布日期：2026-12-11
+arXiv 编号与链接：2612.19437 — https://arxiv.org/abs/2612.19437
+要点：提出低器件电压应力的非对称辅助谐振换流极（AARCP）拓扑，使主开关实现零电压开通（ZVS）；500 W、100 kHz 的 SiC 样机中，ZVT 换流极效率由硬开关的 95.79% 提升至 98.75%，可应用于软开关逆变器（电机驱动核心功率级）。
+
+3. Computed Torque Controls Any Chain Through Implicit Force-Sensorless Actuation Models
+作者：Da Long, Zhiyang Dou, Peter Yichen Chen, Wojciech Matusik, Chao Liu
+发布日期：2026-12-15
+arXiv 编号与链接：2612.23672 — https://arxiv.org/abs/2612.23672
+要点：针对齿隙、摩擦等使电流—转矩关系失准、且很多执行器只提供电流/PWM 输入的问题，提出力/力矩传感器自监督学习框架：从闭环运动日志反推关节力矩，再学习力矩与状态到原始执行器指令的隐式映射；在电流控制机械臂（OMY-F3M）等平台验证，手写轨迹跟踪误差降低 61%，未见速度下降低 78–81%。
+
+4. End-to-End Condition Monitoring of a VFD-Driven Induction Motor Using Commercial IO-Link Vibration Sensors and a 1D Convolutional Neural Network
+作者：Marisol Gil, Fernando A Suarez, Ramiro Valenzuela, Victor H. Benitez, Jesus Pacheco
+发布日期：2026-12-15
+arXiv 编号与链接：2612.23637 — https://arxiv.org/abs/2612.23637
+要点：面向变频器（VFD）驱动的感应电机，搭建基于商用 IO-Link 三轴振动传感器与 1D-CNN 的端到端状态监测流程；在 15 档速度（5–50 Hz）下离线测试准确率约 95.3%，但跨日在线验证准确率降至约 53%，提示单次会话划分会高估跨日稳定性。
+
+5. Bibliometric Analysis of Active Disturbance Rejection Control (ADRC)
+作者：Rafal Madonski, Krzysztof Lakomy
+发布日期：2026-12-11
+arXiv 编号与链接：2612.18641 — https://arxiv.org/abs/2612.18641
+要点：对 Scopus 2001–2025 年 7,737 篇去重 ADRC 论文做文献计量与科学图谱分析；近期关键词显示线性 ADRC、永磁同步电机与模型预测控制获得更多关注，可作为电机控制技术趋势参考。
+
+访问受限或未能覆盖的来源说明：
+1) IEEE Xplore 与 Web of Science 为订阅制，本次未直接访问全文，相关记录未纳入；本邮件仅采用公开题录、出版方新闻稿、arXiv API 与可访问的原文页面。
+2) 机器之心、量子位、36氪等中文科技媒体在本次检索窗口内未获得可直接访问且与主题直接相关的新条目；部分聚合链接（如 Google News 跳转）不稳定，未作为条目链接。
+3) arXiv 最近 24 小时内未检索到直接聚焦 PMSM/FOC 的新提交；为满足 5 篇要求，已按规则放宽至最近 7 天，并纳入电机驱动/功率变换/执行器控制等相邻主题（均已在各条注明日期与相关性），未使用与电机/驱动无关的论文。
+4) 新闻条目第 4 条日期为 2026-12-16，超出 24 小时但仍在 7 天内，已标注确切日期。

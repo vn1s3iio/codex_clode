@@ -1,0 +1,1075 @@
+﻿<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/EMbuYW0WysCjKqQZ1NrZnfe1Uoc</id>
+  <title>arXiv Query: search_query=abs:"inverter" AND submittedDate:"202612110000 TO 202612190000"&amp;id_list=&amp;start=0&amp;max_results=50</title>
+  <updated>2026-12-18T10:51:58Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22inverter%22+AND+submittedDate:%22202612110000+TO+202612190000%22&amp;start=0&amp;max_results=50&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>103</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29417v1</id>
+    <title>Continuous non-invertible symmetries in the Potts model</title>
+    <updated>2026-12-17T18:57:02Z</updated>
+    <link href="https://arxiv.org/abs/2612.29417v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29417v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that the 1+1$D$ $Q$-state Potts model for ${Q\ge 4}$ hosts continuous families of non-invertible symmetries. These symmetries commute with the Hamiltonian away from criticality and even in the presence of disorder. The symmetries are constructed from quantum permutation groups: the quantum generalization of classical permutation groups governing the corresponding invertible $S_Q$ symmetries. They resolve degeneracies of excited states that cannot be explained by the invertible symmetries alone, and can be used to show that the model exhibits Hilbert space fragmentation for ${Q\ge 5}$.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.QA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T18:57:02Z</published>
+    <arxiv:comment>5+13 pages</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <author>
+      <name>Arkya Chatterjee</name>
+    </author>
+    <author>
+      <name>Nathanan Tantivasadakarn</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29409v1</id>
+    <title>The price of reversing unknown quantum noise</title>
+    <updated>2026-12-17T18:54:51Z</updated>
+    <link href="https://arxiv.org/abs/2612.29409v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29409v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An unknown unitary can be inverted exactly with finitely many black-box queries. For noisy channels the canonical reversal is the Petz recovery map, the quantum analogue of Bayes' rule, and one may expect that it, too, can be implemented exactly from finitely many queries to the unknown channel. We show that this fails already for unital noise, even with the aid from indefinite causal order. At the uniform prior, the worst-case cost for unital channels in dimension $d$ of Kraus rank at most $r$ is $Θ(d^2r/\varepsilon)$ ordinary queries for error $0&lt;\varepsilon\le1/4$ and $2\le r\le d^2$. Raising the rank cap from one to two thus changes an exact task of cost $Θ(d^2)$ into one whose cost diverges with the precision. The transpose-channel decoder of quantum error correction inherits the exact impossibility and the ordinary-query lower bounds. Access to the environment output of a forward dilation suffices for the quantum switch but does not suffice for universal exact Petz recovery with finitely many calls. For unital channels at the uniform prior, a unitary extension suffices.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T18:54:51Z</published>
+    <arxiv:comment>32 pages</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Chenxu Li</name>
+    </author>
+    <author>
+      <name>Caisheng Cheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29332v1</id>
+    <title>Exact Rank-One Inversion for Nonequilibrium Steady States of Source-Driven Open Quantum Networks</title>
+    <updated>2026-12-17T18:30:52Z</updated>
+    <link href="https://arxiv.org/abs/2612.29332v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29332v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In many open quantum networks, the Hamiltonian and the environment are fixed, and only the state into which excitations are injected changes. Examples include the LH2 light-harvesting complex, where excitations enter at different sites, and quantum classification networks, where each input vector is a different injected state. Standard methods recompute the non-equilibrium steady state (NESS) for every injected state, and a weak source makes each calculation stiff, both resulting in increased computational cost. We show that when excitations are injected from a vacuum state into a source state $ρ_0$ and eventually return to it, the Liouvillian depends on $ρ_0$ only through a rank-one term, $\mathcal{L}=A+γ|ρ_0\rangle\rangle\langle\langle 0|$, where $A$ does not depend on the source (and hence only evaluated once). The source-specific NESS is then exactly $ρ_{\mathrm{st}}=A^{-1}ρ_0/\mathrm{Tr}(A^{-1}ρ_0)$ (which holds if the network has no dark or trapped states). One factorization therefore serves every source, reducing computational cost substantially. Eliminating the vacuum removes the injection rate from the matrix to be inverted, so the method is free of stiffness and stays at machine precision for injection rates sixteen orders of magnitude below the internal dynamics. The same factorization gives exact gradients of any steady-state observable at the cost of one extra solve, which opens NESS optimization to gradient-based methods. For quantum classification networks, it speeds up training by up to $\sim$350-fold relative to the published null-space route (a dense SVD for every input), and by up to 39-fold relative to a sparse direct solve for every input.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T18:30:52Z</published>
+    <arxiv:comment>17 pages, 4 figures, 1 table; Supporting Information included</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Shmuel Lorber</name>
+    </author>
+    <author>
+      <name>Yonatan Dubi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29320v1</id>
+    <title>Shift-Invert Matrix-Product-State Branch Analysis for Superconducting Quantum Processors</title>
+    <updated>2026-12-17T18:22:33Z</updated>
+    <link href="https://arxiv.org/abs/2612.29320v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29320v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As superconducting quantum processors grow in size, modelling large (sub)systems becomes essential to device design and calibration, since residual couplings between nearby modes produce effects that models of small subsystems cannot capture. Such modelling is intrinsically challenging. The Hilbert space grows exponentially with the number of modes, which restricts exact diagonalization to small subsystems. Further, the relevant states (such as computational basis states) are excited dressed states that must often be identified with the bare states from which they originate, in a spectrum that becomes denser with system size. Here, we introduce the shift-invert matrix-product-state branch analysis (SIMBA), which tracks the dressed eigenstate from a chosen bare product state as interactions are gradually turned on. At every step, the state and energy obtained at the previous step serve as the initial state and target energy of a shift-invert calculation on matrix product states. Expressing the Floquet problem in Shirley space extends the method to driven systems. We illustrate SIMBA on two-dimensional arrays of transmon qubits connected by tunable transmon couplers. We compute all single-excitation dressed states of an array of 77 qubits and 136 couplers, with a Hilbert space of dimension $\sim10^{111}$, and identify which of them delocalize. In a $5\times5$ array, we resolve the shifts of the residual ZZ interaction induced by two excited couplers with an estimated error of at most 10 Hz. In the same array under readout drive, with a Hilbert space of dimension $\sim10^{36}$, we locate a measurement-induced transition in which the excitation of the measured qubit is transferred to two couplers. These examples illustrate the kind of information that SIMBA gives access to for devices beyond the reach of exact diagonalization.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T18:22:33Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Baptiste Hoyau</name>
+    </author>
+    <author>
+      <name>Alexander McDonald</name>
+    </author>
+    <author>
+      <name>Benjamin Levitan</name>
+    </author>
+    <author>
+      <name>Alexandre Blais</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28905v1</id>
+    <title>Variance estimation with multi-way clustering and many regressors</title>
+    <updated>2026-12-17T15:19:30Z</updated>
+    <link href="https://arxiv.org/abs/2612.28905v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28905v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a variance estimator for linear regressions with many controls and general multi-way clustered dependence. The estimator is unbiased for arbitrary sets of controls and cluster structures and remains applicable in highly unbalanced panels. Our approach builds on Rao's minimum norm quadratic unbiased estimation (MINQUE). We derive an explicit characterization of the MINQUE solution, show that it can be computed efficiently without inverting prohibitively large matrices, and provide sufficient conditions for consistency. For regressions with two-way fixed effects, we obtain primitive consistency conditions under independent errors, one-way clustering, and two-way clustering, expressed in terms of the local connectivity of the observed panel. In simulations calibrated to an experiment with radiologists, MINQUE delivers accurate inference even in sparse, unbalanced panels, while existing variance estimators can substantially understate uncertainty. An empirical application to a cluster-randomized trial illustrates that the resulting standard errors can materially affect statistical significance.</summary>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T15:19:30Z</published>
+    <arxiv:primary_category term="econ.EM"/>
+    <author>
+      <name>Baiyun Jing</name>
+    </author>
+    <author>
+      <name>Anna Mikusheva</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28845v1</id>
+    <title>The Evolution of Foundation Models for Power Systems: From Cross-Domain Foundation Models to Grid-Native Intelligence</title>
+    <updated>2026-12-17T14:52:52Z</updated>
+    <link href="https://arxiv.org/abs/2612.28845v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28845v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Foundation models (FMs) introduce a paradigm shift from task-specific learning toward reusable representations that can be adapted across tasks, domains, and operating conditions. This survey provides a comprehensive review of the evolution of FMs from cross-domain learning to grid-native intelligence. The first part establishes the technical foundations of modern FMs, covering input representations, embeddings, backbone architectures, pretraining, fine-tuning, and inference-time adaptation. The second part examines their application and specialization in power systems, organizing power- and energy-domain studies into five categories: general language and multimodal FMs, general time-series FMs, energy-domain FMs, grid foundation models, and FM-enabled systems. The reviewed models are analyzed in terms of their architectures, data representations, training strategies, capabilities, and limitations. Drawing on 183 references, including 68 FM-related studies in power and energy systems, the survey introduces a structured evidence-grading framework to assess the transferability, generalization, and operational validation of representative models. The findings indicate that forecasting and steady-state network analysis are the most developed applications, while real-time control, inverter-dominated dynamics, protection, restoration, planning, and integrated cyber-physical reasoning remain underexplored. Cross-task generalization, physical feasibility, and operational validation also remain significant challenges. Finally, this survey presents an evaluation framework and a research roadmap toward multimodal, topology-aware, physics-grounded, and trustworthy grid-native intelligence.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T14:52:52Z</published>
+    <arxiv:comment>32 pages, 40 figures, 15 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Saleh Sadeghi Gougheri</name>
+    </author>
+    <author>
+      <name>Wei Sun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28809v1</id>
+    <title>A 28-nm Delay Element With a Footer Gated by a FeFET CAM Cell for Time-Domain Hamming-Distance Search</title>
+    <updated>2026-12-17T14:38:14Z</updated>
+    <link href="https://arxiv.org/abs/2612.28809v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28809v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Content-addressable memories (CAMs) accelerate nearest-neighbor search by computing the Hamming distance (HD) between a query and all stored words in parallel. A match-line voltage divides its headroom among the HD levels, whereas a time-domain CAM adds one delay step per mismatching bit. This step must stay large against delay variation, which follows the drain-current variation of ferroelectric field-effect transistors (FeFETs) when a two-FeFET CAM cell carries the stage current. This work presents a delay element (DE) in which the cell gates the footer NMOS of a current-starved inverter and carries no stage current. A two-DE chain and a 2-bit time-to-digital converter (TDC) are fabricated in 28-nm CMOS. With binary query values, the TDC returns the correct HD for all 16 combinations at a measured step of about 155 ps. With ternary query values, where 0.5 counts as half a mismatch, the chain output edges form HD levels about 65 ps apart.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T14:38:14Z</published>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Jeries Mattar</name>
+    </author>
+    <author>
+      <name>Noor Adawi</name>
+    </author>
+    <author>
+      <name>Sally Mishleb</name>
+    </author>
+    <author>
+      <name>Stefan Dünkel</name>
+    </author>
+    <author>
+      <name>Halid Mulaosmanovic</name>
+    </author>
+    <author>
+      <name>Gunda Beernink</name>
+    </author>
+    <author>
+      <name>Sven Beyer</name>
+    </author>
+    <author>
+      <name>Nicolás Wainstein</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28631v1</id>
+    <title>Optical potential shaping and photon recoil suppression through coherent scattering</title>
+    <updated>2026-12-17T13:16:37Z</updated>
+    <link href="https://arxiv.org/abs/2612.28631v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28631v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Optical cavities can enhance light scattering and light-matter interaction. Although cavity optomechanical interaction has led to ground-state cooling of atoms or dielectric nanoparticles, the heating caused by photon recoil still limits the duration of quantum protocols in optical traps. Here, we show that optical cavities can also suppress light scattering off dielectric nanoparticles or atoms due to a cavity-induced optical delay. We calculate a reduced photon recoil heating rate by nearly two orders of magnitude in existing cavities, leading to coherence times longer than 0.5 ms in a still-persistent optical trap. Furthermore, by changing the drive-cavity detuning, the effective trap stiffness can be varied from four orders of magnitude above free space tweezer stiffness, to a strong inverted harmonic potential. Using cavity engineering of photon recoil and trapping potentials, we show that ground-state cooling to occupations well below 0.1 phonons can be obtained for a range of nanoparticle radii. These results establish a variety of novel motional state engineering techniques that can be achieved with optical cavities.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T13:16:37Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Carlos Gonzalez-Ballestero</name>
+    </author>
+    <author>
+      <name>Iurie Coroli</name>
+    </author>
+    <author>
+      <name>Uroš Delić</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28620v1</id>
+    <title>Decentralized Software-based EMT Stability Enhancement for Power-electronics-rich Microgrids</title>
+    <updated>2026-12-17T13:12:41Z</updated>
+    <link href="https://arxiv.org/abs/2612.28620v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28620v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents a module deployed at inverter-based resources (IBRs) to enhance the stability of its host microgrid at the electromagnetic transient (EMT) timescale without communication. Such a module is termed the Stability Enhancement Module (SEM). The proposed SEM is a separate software module that complements existing IBR controllers. It enhances the system-level stability by passivating IBR closed-loop dynamics seen by its host microgrid. This module uses the local IBR state-space model and requires no communication among the IBRs in the microgrid, information about the microgrid network dynamics, or additional power electronic hardware. The effectiveness of the proposed approach is tested in two networked microgrids. Simulations show that instability may occur when two stable microgrids are interconnected. The results further show that the proposed SEM can effectively stabilize the two networked microgrids without communication or additional hardware. The proposed SEM provides a practically feasible solution for IBR manufacturers who concern about the system-level performance of their IBRs.</summary>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T13:12:41Z</published>
+    <arxiv:primary_category term="eess.SY"/>
+    <author>
+      <name>Yuan Liu</name>
+    </author>
+    <author>
+      <name>Imasha Balahewa</name>
+    </author>
+    <author>
+      <name>Tong Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28543v1</id>
+    <title>Inverse problems for semilinear wave equations with unbounded coefficients and nonsmooth power type nonlinearities</title>
+    <updated>2026-12-17T12:33:34Z</updated>
+    <link href="https://arxiv.org/abs/2612.28543v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28543v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study inverse problems for semilinear wave equations with nonsmooth power type nonlinearities in $Ω\times(0,T)$, where $Ω\subset\mathbb{R}^n$, $n\geq 1$, is a bounded convex domain. For the nonlinearity $q|u|^r u$ with $r&gt;0$ and a time-dependent coefficient $q\in L^p$, we show that the Dirichlet-to-Neumann map uniquely determines $q$ in the causal set, which is the largest set where this is possible. If $q$ does not vanish identically there, the exponent $r$ is determined as well. Previous results based on higher order linearization require integer exponents and smooth coefficients. More generally, for nonlinearities given by finite sums of such terms, the Dirichlet-to-Neumann map determines all the coefficients in the causal set and all exponents whose coefficients do not vanish identically there. Since higher order linearization is not available for nonsmooth nonlinearities, we use the homogeneity of the nonlinearity to derive integral identities for products of plane waves, and invert them using a support theorem for the Radon transform of $L^1$ functions.</summary>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T12:33:34Z</published>
+    <arxiv:comment>29 pages</arxiv:comment>
+    <arxiv:primary_category term="math.AP"/>
+    <author>
+      <name>Suvi Anttila</name>
+    </author>
+    <author>
+      <name>Teemu Tyni</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28324v1</id>
+    <title>Reaction--diffusion problems with multiple shifts</title>
+    <updated>2026-12-17T10:12:55Z</updated>
+    <link href="https://arxiv.org/abs/2612.28324v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28324v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider a singularly perturbed reaction--diffusion problem with finitely many spatial shifts in the reaction term. By mapping equal subintervals to a common reference interval, we obtain a local system with transmission conditions. Under a spectral condition on the reaction matrix and an invertibility condition on the limiting matching matrix, we derive an exact decomposition into a regular part and two layer parts for sufficiently small perturbation parameters. Under coercivity the decomposition holds for $0&lt;\varepsilon\leq1$. On equidistributed Bakhvalov meshes the conforming Galerkin method of degree $p$ converges uniformly in the balanced norm with order $N^{-p}$ and in the energy norm with error of order $N^{-(p+1)}+\sqrt\varepsilon N^{-p}$. We also analyse S-type and Durán-type meshes. Two numerical examples illustrate the estimates.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T10:12:55Z</published>
+    <arxiv:comment>28 pages, 2 Figures</arxiv:comment>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Sebastian Franz</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28214v1</id>
+    <title>Concentration inequalities and Lasso estimation for high-dimensional fractional Ornstein-Uhlenbeck processes</title>
+    <updated>2026-12-17T08:59:31Z</updated>
+    <link href="https://arxiv.org/abs/2612.28214v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28214v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the estimation of a sparse drift matrix from a continuously observed multidimensional fractional Ornstein-Uhlenbeck process with known Hurst index $H\in(0,1)$. Under an exponential stability condition on the drift matrix, we establish concentration inequalities for quadratic forms of the empirical information matrix with an exponent proportional to the observation horizon $T$, for every fixed Hurst index. The proof relies on an operator representation that allows us to compare the fractional model with its Brownian counterpart through bounded invertible operators. This comparison also yields explicit upper and lower bounds on the normalized Fisher information.
+  Using these results, we derive a restricted eigenvalue property and control the martingale noise, leading to a non-asymptotic oracle inequality for the Lasso estimator based on the fundamental-martingale likelihood. For an exactly sparse drift matrix, under appropriate conditions on the penalty parameter and the observation horizon, we obtain a squared Frobenius error bound of order $s_0\log(d^2/δ)/T$ with probability at least $1-δ$, where $s_0$ denotes the number of nonzero drift entries. All constants are explicit in the Hurst index and the drift stability parameters.</summary>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T08:59:31Z</published>
+    <arxiv:primary_category term="math.ST"/>
+    <author>
+      <name>Dmytro Marushkevych</name>
+    </author>
+    <author>
+      <name>Jesse Wallbrink</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28119v1</id>
+    <title>The Neutrino Mass Hierarchy Determined by Cosmological data in $Λ$CDM model in Tension with Neutrino Oscillation Experiments</title>
+    <updated>2026-12-17T07:50:30Z</updated>
+    <link href="https://arxiv.org/abs/2612.28119v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28119v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We test how well cosmological data accommodate the atmospheric neutrino mass-squared splitting inferred from oscillation experiments. We sample the mass eigenstates $m_1$ and $m_3$ independently with uniform priors, fix the solar splitting $Δm_{21}^2$ to its oscillation value, and infer the signed splitting $Δm_{31}^2=m_3^2-m_1^2$. We analyze the P-ACT-LB dataset within the $ν_{1,3}Λ$CDM and $ν_{1,3}w_0w_a$CDM models and include an additional $H_0$ prior in their early dark energy (EDE) extensions. In all cosmological models considered, the marginalized posterior of $Δm_{31}^2$ peaks near zero. We therefore use the $Q_{\mathrm{DMAP}}$ statistic to assess the consistency between cosmological constraints on the atmospheric neutrino mass-squared splitting and neutrino oscillation measurements. In the $Λ$CDM model, this metric indicates a tension of $1.97\,σ$ for normal hierarchy and $3.16\,σ$ for inverted hierarchy with P-ACT-LB data. Allowing late-time dark energy to evolve in the $w_0w_a$CDM model reduces the tension to below $1\,σ$ for both orderings with the same data. The early dark energy extensions, analyzed with an additional $H_0$ prior, give intermediate tensions for each ordering.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T07:50:30Z</published>
+    <arxiv:comment>8 pages, 2 figures, 3 tables</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <author>
+      <name>Ye-Huang Pang</name>
+    </author>
+    <author>
+      <name>Xue Zhang</name>
+    </author>
+    <author>
+      <name>Qing-Guo Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27913v1</id>
+    <title>Nonasymptotic confidence intervals for finite population means using spacings</title>
+    <updated>2026-12-17T05:03:47Z</updated>
+    <link href="https://arxiv.org/abs/2612.27913v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27913v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a spacing-based approach to nonasymptotic inference for finite-population means under simple random sampling without replacement. A stochastic coupling transfers the validity of Gaffke's mean-testing statistic under independent sampling to arbitrary nonnegative finite populations through a deterministic threshold correction. A second coupling provides a corresponding correction for the discrete-spacing statistic. Inverting the corrected tests yields two-sided confidence intervals for populations supported on a known bounded interval, with the continuous-spacing interval contained in its discrete counterpart when exact auxiliary quantiles are used. We further show that the coverage guarantee can be preserved by replacing exact auxiliary quantiles with suitably chosen Monte Carlo order statistics. An exact characterization of the additional interval length introduced by the continuous correction explains its dependence on the sampling fraction. In all 175 numerical scenarios, the proposed continuous-spacing interval and all six general nonasymptotic competitors achieved empirical coverage above the nominal level. In the 84 scenarios with sample sizes of at most 100 and sampling fractions of at most one per cent, the proposed interval had a smaller estimated expected length than every general competitor, with an average reduction of approximately 29 per cent relative to the shortest competitor in each scenario.</summary>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T05:03:47Z</published>
+    <arxiv:comment>36 pages, including 13 pages of supplementary material</arxiv:comment>
+    <arxiv:primary_category term="math.ST"/>
+    <author>
+      <name>Carlos E. Rodríguez</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27890v1</id>
+    <title>Local structure of finite morphisms from smooth varieties</title>
+    <updated>2026-12-17T04:38:10Z</updated>
+    <link href="https://arxiv.org/abs/2612.27890v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27890v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $f\colon X\to Y$ be a finite surjective morphism of integral excellent schemes with $X$ regular and $Y$ normal. Assume that $\mathrm{deg}(f)$ is invertible on $Y$. We show that étale locally, $f$ can be factored as a composition of a finite flat morphism with a quotient morphism by a nice finite group action on a regular scheme. The main ingredient is a local criterion for the regularity of invariant rings, which generalizes a theorem of Chevalley-Shephard-Todd.
+  As an application, if $X$ and $Y$ are varieties over a field $k$ and $X$ is smooth, we show that $Y$ has tame quotient singularities. We also discuss applications on bases and fibers of fibrations.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T04:38:10Z</published>
+    <arxiv:comment>11 pages. Comments are welcome!</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Zhiyu Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27865v1</id>
+    <title>Internal thermal stratification of Leidenfrost droplets</title>
+    <updated>2026-12-17T04:04:37Z</updated>
+    <link href="https://arxiv.org/abs/2612.27865v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27865v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Leidenfrost effect, the levitation of a liquid droplet on its own vapor, is a quintessential phenomenon in phase-change physics. The associated heat transfer minimum (the Leidenfrost point (LFP)) has traditionally been attributed primarily to the thermal insulation of the vapor layer. Here, through simultaneous visualization of internal velocity and temperature fields, we discover a double-layer thermal stratification inside a Leidenfrost droplet. In a hot-bottom configuration, thermal accumulation at the droplet base creates an additional internal resistance that deepens the heat transfer minimum. Direct interfacial heat flux measurements show that this minimum coincides with the hot-bottom state, supporting the role of internal thermal resistance. As internal vortical transport overcomes thermal accumulation at the droplet base, the stratification inverts to a hot-top configuration, restoring convective transport and driving heat-transfer recovery beyond the minimum. Scaling laws for the vortex dynamics and temperature gradients further capture the observed behavior across droplet scales and fluid compositions. We further demonstrate that this minimum can be actively modulated through solutal Marangoni flows and gas-mediated vapor-flux enhancement. Our findings reveal that the Leidenfrost heat transfer minimum arises from a coupled transition between vapor layer insulation and internal fluid transport.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T04:04:37Z</published>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <author>
+      <name>Xun Zhu</name>
+    </author>
+    <author>
+      <name>Ruina Xu</name>
+    </author>
+    <author>
+      <name>Haowei Lu</name>
+    </author>
+    <author>
+      <name>Gaoyuan Wang</name>
+    </author>
+    <author>
+      <name>Fanshuo Meng</name>
+    </author>
+    <author>
+      <name>Peixue Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27719v1</id>
+    <title>Post-hoc, Source-agnostic Image Watermarking Robust Against Next-frame Prediction Attack</title>
+    <updated>2026-12-17T01:19:32Z</updated>
+    <link href="https://arxiv.org/abs/2612.27719v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27719v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the prominence of AI, existing image watermarking techniques fail to defend against removal attacks powered by deep generative models, which undermines proof of content ownership. The recent Next Frame Prediction Attack (NFPA) defeats state of-the-art imperceptible watermarking schemes previously considered robust. NFPA regenerates the image through an adversarial latent warp, which removes the watermark while preserving visual quality. To defend against NFPA attack, we propose a post-hoc, source-agnostic, multi-bit watermarking system. Our proposed system uses a frozen latent diffusion model as a defender-controlled codec: the input image is inverted to its noise-state latent, and an error-correction-coded payload is written into the Fourier magnitude of one latent channel, leaving the phase spectrum untouched. Spatial translation leaves the magnitude spectrum invariant, so the adversarial warp cannot displace the payload. At extraction, a null-calibrated zero-bit gate precedes payload decoding at a 1% false-positive rate. We evaluate on six image sources: four generative models (Stable Diffusion 2.1, SDXL, Flux.1, PixArt) and two real-image datasets (MS-COCO, FFHQ). After NFPA, the proposed system achieves a true positive rate of 0.900 to 0.997 at a 1% false positive rate across the six image sources, while ZoDiac reaches 0.014 to 0.088 and VINE-R 0.002 to 0.038 under the same attack. The embedded 16-bit payload is recovered exactly on 0.860 to 0.992 of the images across the six sources. The proposed system also withstands standard distortions, from JPEG compression and noise to rotation and cropping.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T01:19:32Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Tin Thein Thwel</name>
+    </author>
+    <author>
+      <name>Kar Wai Fok</name>
+    </author>
+    <author>
+      <name>Vrizlynn L. L. Thing</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27622v1</id>
+    <title>A Generative Computational Calculus of Physical Complexity</title>
+    <updated>2026-12-16T22:54:14Z</updated>
+    <link href="https://arxiv.org/abs/2612.27622v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27622v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quantifying the complexity of empirical data remains fragmented across incompatible measures, while the deepest theoretical constructs---Kolmogorov complexity, logical depth, and effective complexity---are formally uncomputable. Here we invert the classical measurement program through non-equilibrium statistical mechanics: rather than applying a static estimator \emph{to} data, we ask how much dynamical work is required to \emph{assemble} the data from thermal equilibrium. We operationalize assembly via score-based diffusion, whose forward (data$\to$noise) Fokker--Planck relaxation and reverse (noise$\to$data) probability-flow transport form exact inverse arms, in analogy with differentiation and integration. From a single trained score network we extract coordinated readouts of randomness (an exact source-coding codelength), regularity (a scale-resolved mutual-information spectrum), and complexity (the excess Fisher information over the data's moment-matched Gaussian shadow). Under finite second moments, we prove that the canonical complexity functional $C_F$ obeys an endpoint-vanishing complexity criterion: it vanishes for point masses and Gaussian laws, and is strictly positive for all non-Gaussian laws (possibly infinite for singular distributions). We further establish that its integrand is the squared $L^2$ deviation of the score from affinity, and that its scale integral collapses to the negentropy $D_{\mathrm{KL}}(p_0 \parallel g_0)$ while its scale-resolved density $c(γ)$ localizes structure across signal-to-noise ratio $γ$ and extracts manifold codimension from high-$γ$ scaling. Across a standardized mode-filling family, a learned score network reproduces the broad one-humped quadrature profile, peaking at ${\sim}10\times$ an empirically calibrated noise floor and placing both the Gaussian control and the many-mode tail near the empirical noise floor.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nlin.AO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T22:54:14Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Nima Dehghani</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27437v1</id>
+    <title>Quantum physics relative to a single particle</title>
+    <updated>2026-12-16T19:20:33Z</updated>
+    <link href="https://arxiv.org/abs/2612.27437v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27437v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A quantum particle provides a minimal model of a finite-mass reference body whose quantum properties and recoil cannot be neglected. Due to the Heisenberg uncertainty principle, it cannot serve as an ideal quantum reference frame (QRF) for the Galilei group, providing a natural setting in which to investigate the effects of non-ideality on the relational description of many-particle systems. In this article, we define the perspective of a QRF operationally as the structure induced by the available elementary instruments, which are the resources defining the directly measurable observables. For a system of $N$ particles in phase space, these observables are the positions and momenta relative to the chosen QRF, which together form a relational chart. For ideal QRFs the relational chart is canonical, and a notion of independent subsystems is retained. In this setting, our formulation provides a unifying picture of different QRF approaches, in particular recovering the perspectival quantum reference frame transformations (QRFTs) without imposing constraints on the global symmetry generators. In contrast, the relational chart defined by a single-particle is non-canonical and leads to the loss of an independent subsystem structure. We clarify the physical meaning of such a non-canonical structure, which reflects the operational restriction on the available instruments and manifests itself through measurement back-reaction between subsystems sharing the same reference particle. We realise the perspective of a single particle within that of an ideal two-particle QRF by means of a Stinespring dilation, where the absence of an internal degree of freedom translates into the loss of subsystem independence, and then construct invertible QRFTs. Finally, we investigate the composition of subsystems and provide a natural resolution of the paradox of the third-particle.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T19:20:33Z</published>
+    <arxiv:comment>25 pages + references and appendices</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Davide Mattei</name>
+    </author>
+    <author>
+      <name>Vittorio D'Esposito</name>
+    </author>
+    <author>
+      <name>Emanuele Panella</name>
+    </author>
+    <author>
+      <name>Giorgio Lo Giudice</name>
+    </author>
+    <author>
+      <name>Flaminia Giacomini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27390v1</id>
+    <title>NuFit 7.0: global analysis of three-flavor neutrino oscillations: robustness or fragility of the mass ordering determination</title>
+    <updated>2026-12-16T19:00:17Z</updated>
+    <link href="https://arxiv.org/abs/2612.27390v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27390v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present an updated global analysis of neutrino oscillation data as of December 2026. We provide updated ranges for all oscillation parameters, featuring percent-level precision on $θ_{12}$, $θ_{13}$, $Δm^2_{21}$, and $|Δm^2_{3\ell}|$. We then focus on the robustness of the emerging preference for the normal mass ordering. In the global analysis, this tendency is driven mostly by atmospheric neutrino data in combination with the JUNO reactor experiment. Quantitatively, we find that the best-fit point in normal ordering is favored with respect to that in inverted ordering by $Δχ^2 = 2.1$, $5.0$, $14.2$ for fits without atmospheric data, with our own analysis of IceCube atmospheric results, and adding the $χ^2$ tables for atmospheric data provided by IceCube, Super-Kamiokande and ORCA, respectively. We discuss in detail how these preferences emerge, the contribution of the various experiments, and the caveats and fragility of these results. We also study the consistency of different data sets with respect to the results of the global analysis and identify the two most severe tensions, both above $3σ$: Super-Kamiokande reactor data in the determination of $Δm^2_{21}$, and ORCA atmospheric data in the determination of $|Δm^2_{3\ell}|$, the latter with a potential impact on the mass ordering determination.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T19:00:17Z</published>
+    <arxiv:comment>48 pages, 15 figures, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Ivan Esteban</name>
+    </author>
+    <author>
+      <name>M. C. Gonzalez-Garcia</name>
+    </author>
+    <author>
+      <name>Michele Maltoni</name>
+    </author>
+    <author>
+      <name>Ivan Martinez-Soler</name>
+    </author>
+    <author>
+      <name>Joao Paulo Pinheiro</name>
+    </author>
+    <author>
+      <name>Thomas Schwetz</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26968v1</id>
+    <title>Invertibility of Toeplitz operators on the Bergman and Hardy spaces</title>
+    <updated>2026-12-16T17:06:05Z</updated>
+    <link href="https://arxiv.org/abs/2612.26968v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26968v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, from various perspectives, we establish several sufficient conditions for Toeplitz operators with general harmonic symbols to be invertible on the Bergman space. On the other hand, we show that there exists a bounded harmonic function $h$ such that $|h|$ is bounded below by a positive constant on the open unit disk $\mathbb{D}$, while the corresponding Toeplitz operator is not invertible on the Bergman space. This gives a negative answer to the Douglas question on the Bergman space. Furthermore, using some properties of subharmonic functions, we prove that the Toeplitz operator with a bounded symbol $\varphi$ on the Hardy space is invertible if the harmonic extension $\widehat\varphi$ of $\varphi$ satisfies $1\geqslant|\widehat\varphi(z)|\geqslantδ&gt;\frac{5}{6}$ for all $z\in \mathbb D$. This means that the constant $\sqrt{\frac{4e}{4e+1}}\approx0.957$ in Nikol'skiĭ's earlier conjecture concerning the Douglas question on the Hardy space is not sharp.</summary>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T17:06:05Z</published>
+    <arxiv:comment>32 pages</arxiv:comment>
+    <arxiv:primary_category term="math.FA"/>
+    <author>
+      <name>Xianchi Tian</name>
+    </author>
+    <author>
+      <name>Jiawei Wang</name>
+    </author>
+    <author>
+      <name>Xianfeng Zhao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26803v1</id>
+    <title>Feedback Capacity of ARMA Gaussian Channels: A Hermite Interpolation Approach</title>
+    <updated>2026-12-16T15:32:19Z</updated>
+    <link href="https://arxiv.org/abs/2612.26803v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26803v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study higher-order Schalkwijk--Kailath (SK) linear feedback schemes for discrete-time additive Gaussian channels with stationary, causally invertible autoregressive moving-average noise of order $(p, q)$, denoted by ARMA$(p, q)$. In an order-$d$ scheme SK$(d)$, a $d$-dimensional standard Gaussian message vector generates a scalar message process via a $d$th-order real linear recurrence, and at each step the transmitter sends the minimum mean-square error (MMSE) innovation of the current message symbol given past channel outputs. A scheme is called genuine if all $d$ characteristic roots lie strictly outside the closed unit disk. For every genuine $\mathrm{SK}(d)$ scheme, we prove that the mutual information rate equals the logarithm of the product of the root moduli, and we characterize its asymptotic average input power both via a discrete-time Lyapunov equation and via a minimum-energy Hermite interpolation problem in the Hardy space $H^2$; both characterizations accommodate arbitrary root multiplicities, and the Lyapunov characterization specializes to an explicit Cauchy-matrix quadratic form when the roots are distinct. For any nonwhite ARMA$(p, q)$ channel with order $k = \max \{ p, q \} \ge 1$ and every power constraint $P &gt; 0$, we prove that a genuine SK$(r)$ scheme of some order $1 \le r \le k$, constructed from the zeros of the inner factor of the optimal noise-to-output transfer function, attains the exact feedback capacity. Moreover, for every prescribed order $d \ge k$, the supremum of the mutual information rates achievable by genuine SK$(d)$ schemes equals the feedback capacity.</summary>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T15:32:19Z</published>
+    <arxiv:primary_category term="cs.IT"/>
+    <author>
+      <name>Jun Su</name>
+    </author>
+    <author>
+      <name>Guangyue Han</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28495v1</id>
+    <title>Positive discrepancy and the denominators of binary matrices</title>
+    <updated>2026-12-16T14:09:15Z</updated>
+    <link href="https://arxiv.org/abs/2612.28495v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28495v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $f(n)$ be the least number of edges in an $n$-uniform hypergraph with no coloring that bisects every edge. For each $j$ we identify an integer $P_j$ such that $f(2k)&gt;j$ if and only if $P_j$ divides $k$. It is the least common multiple of the denominators of positive solutions of $Cx=\mathbf{1}$ over invertible binary matrices of order at most $j$. For $p\ge2$ colors the criterion is unchanged when each edge has size $pk$ and must meet each color in $k$ vertices. If $s$ is the least positive integer not dividing $k$, then $f(2k)\sim 2\log s/\log \log s$ as $s$ tends to infinity. Nevertheless the same $s=269$ gives both $f(2k)=10$ and $f(2k)=11$. The proof constructs a binary matrix with prescribed determinant and nonnegative solution of the same exact denominator at nearly the smallest order permitted by Hadamard's inequality.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T14:09:15Z</published>
+    <arxiv:comment>13 pages, 2 appendices. Python verification programs included as ancillary files</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Jitendra Prajapati</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26606v1</id>
+    <title>Matrix-based information spreading over the binary field: Applications to self-stabilizing ranking and leader election</title>
+    <updated>2026-12-16T13:57:41Z</updated>
+    <link href="https://arxiv.org/abs/2612.26606v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26606v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study self-stabilizing leader election in the population protocol model with exact knowledge of the population size $n$, focusing on non-silent protocols. Burman et al. (PODC 2021) gave a protocol using $2^{O(n^ρ\log n)}$ states. For $ρ= Θ(1)$, it stabilizes in $O(ρn^{1/(ρ+1)})$ expected parallel time and $O(ρn^{1/(ρ+1)} \log n)$ parallel time with high probability (w.h.p.). For $ρ= Θ(\log n)$, it achieves optimal $O(\log n)$ parallel time both in expectation and w.h.p. Austin et al. (PODC 2025) achieved $O((n/ρ)\log n)$ parallel time both in expectation and w.h.p. using $2^{O(ρ^2 \log n)}$ states for $1 \le ρ&lt; n/2$. For $2 \le ρ\le \sqrt{n}$, Sudo (PODC 2026) achieved $O((n/ρ)\log ρ)$ expected parallel time and $O((n/ρ)\log ρ\log n)$ parallel time w.h.p. using $2^{2ρ\log_2^2 ρ+ O(\log n)}$ states. We propose a protocol that, for every integer $2 \le ρ\le n$, uses $2^{ρ+ O(\log n)}$ states and stabilizes in $O((n/ρ)\log ρ)$ expected parallel time and $O((n/ρ)\log n)$ parallel time w.h.p. We introduce a matrix-based information-spreading technique that uses only $ρ+ O(1)$ auxiliary bits per agent. We represent agent states as rows of matrices over $\mathbb{F}_2$ and apply locally invertible row operations during pairwise interactions. These operations spread evidence of rank collisions or state inconsistencies epidemically in logarithmic local time while preserving valid configurations. Compared with Austin et al., we improve the dependence of the state bound on $ρ$ while matching their high-probability time bound. For $2 \le ρ\le \sqrt{n}$, we match Sudo's expected time bound, improve the high-probability time bound by a factor of $\log ρ$, and reduce the state bound for $ρ= Ω(\log n)$. For $ρ= Θ(n)$, both time bounds are optimal at $O(\log n)$.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T13:57:41Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Haruki Kanaya</name>
+    </author>
+    <author>
+      <name>Taisho Sasada</name>
+    </author>
+    <author>
+      <name>Fukuhito Ooshita</name>
+    </author>
+    <author>
+      <name>Michiko Inoue</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26569v1</id>
+    <title>Memorization Diagnostics for Code LLMs Should Be Architecture and Scale Aware</title>
+    <updated>2026-12-16T13:34:56Z</updated>
+    <link href="https://arxiv.org/abs/2612.26569v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26569v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Whether code LLMs solve programming problems through genuine understanding or by memorizing training examples remains an open question. Existing diagnostics approach this problem from two directions, input-side prompt perturbations and generation-side likelihood probes. We evaluate synonym fuzzing on the input side and CoDeC on the generation side across model families and scales. We find that the effectiveness of these probes is inconsistent. We then use invertible I/O transformations to keep the core task fixed while adding contract requirements on both the input and output sides. This lets us examine whether a drop in pass@1 under the added contract is a reliable signal of memorization. Runtime opcode analysis and inspection of failure modes show that performance can drop even when the core computation remains similar. Some failures arise from difficulties in meeting the added contract. Our findings show that a pass@1 drop can serve as a diagnostic starting point, but should not be treated as direct evidence of memorization.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T13:34:56Z</published>
+    <arxiv:comment>42 pages, 7 figures, 9 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Prateek Kumar Rajput</name>
+    </author>
+    <author>
+      <name>Abdoul Aziz Bonkoungou</name>
+    </author>
+    <author>
+      <name>Alberick Euraste Djiré</name>
+    </author>
+    <author>
+      <name>Xunzhu Tang</name>
+    </author>
+    <author>
+      <name>Yewei Song</name>
+    </author>
+    <author>
+      <name>Iyiola Emmanuel Olatunji</name>
+    </author>
+    <author>
+      <name>El Hacen Diallo</name>
+    </author>
+    <author>
+      <name>Jacques Klein</name>
+    </author>
+    <author>
+      <name>Tegawendé F. Bissyandé</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26422v1</id>
+    <title>Scalar curvature rigidity of bi-invariant metrics on compact semisimple Lie groups</title>
+    <updated>2026-12-16T11:50:45Z</updated>
+    <link href="https://arxiv.org/abs/2612.26422v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26422v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $G$ be a compact connected semisimple Lie group with a bi-invariant metric, and let $M$ be a closed connected spin manifold of the same dimension as $G$. We prove that any smooth area-nonincreasing map $f\colon M\to G$ of nonzero degree is a local isometry if the scalar curvature of $M$ is at least that of $G$. Suspending the fundamental-representation classes in odd $K$-theory gives a twisted Dirac operator of nonzero chiral index on the product of $M$ with a torus. A sharp Casimir estimate forces this operator to be invertible for a sufficiently large torus unless $f$ is a local isometry.</summary>
+    <category term="math.DG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T11:50:45Z</published>
+    <arxiv:comment>16 pages, no figure. All comments are welcome!</arxiv:comment>
+    <arxiv:primary_category term="math.DG"/>
+    <author>
+      <name>Chengzhang Sun</name>
+    </author>
+    <author>
+      <name>Yukai Sun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26415v1</id>
+    <title>Two-Time-Scale Weight Adaptation and Evolutionary Genome Search for Pareto Front Coverage</title>
+    <updated>2026-12-16T11:45:15Z</updated>
+    <link href="https://arxiv.org/abs/2612.26415v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26415v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many problems in science and engineering require minimising several conflicting objectives at once. Where gradients are available, as in multi-task learning, preference alignment and adjoint-based design, scalarisation reduces the vector problem to a family of weighted sub-problems that gradient methods can solve. The difficulty then moves to the weights: the distribution that spreads solutions evenly over the Pareto front is induced by a solution map that is non-injective and often discontinuous. We propose TWARD (Two-time-scale Weight Adaptation and Repulsion Descent), a gradient-based method for multi-objective optimisation. Placing the weights so that their solutions cover the front is a bilevel problem. Two time scales replace it with one loop, in which the weights move slowly enough for the decision variables to track them. On the fast scale, the decision variables descend an entropic reference-point scalarisation: a smoothed Tchebycheff achievement function whose reference point is set by the logarithm of the weights, with sharpness controlled by a parameter $τ$. On the slow scale, entropic mirror descent moves the weights on the simplex under a repulsion measured between solutions in objective space. Inverting the scalarisation, rather than the solution map, turns that repulsion into a closed-form weight update. Where a single gradient flow stays on one connected piece of the front, an evolutionary outer loop searches the $m$-dimensional scalarisation genome $(λ,τ)$. At a matched budget of Jacobian evaluations, TWARD or its inner solver attains the best IGD on most of the synthetic benchmarks we compare with gradient-based baselines, with the largest margins on disconnected and degenerate fronts, and it remains competitive on two neural-network tasks.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T11:45:15Z</published>
+    <arxiv:comment>70 pages, 101 figures, 20 tables</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Rafael Athanasiades</name>
+    </author>
+    <author>
+      <name>Andrew B. Duncan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26312v1</id>
+    <title>Robust Leveling Control for a Mobile Free-Floating Testbed</title>
+    <updated>2026-12-16T10:34:28Z</updated>
+    <link href="https://arxiv.org/abs/2612.26312v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26312v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Free-floating space robotics missions, including active debris removal (ADR) and on-orbit servicing (OOS), require extensive ground-based testing before flight. Typically, flat-floor facilities are used to simulate a frictionless space-like environment. While they offer stable conditions, those facilities are expensive to build and maintain. Therefore, the idea of inverting the flat-floor principle by mounting air bearings on a moving base equipped with a leveling system to compensate for uneven floors is being examined. In this paper, we regard Rootless-3, a system built by the European Space Agency (ESA) to test the inverted flat-floor principle. We derive the full forward and inverse kinematics of its leveling mechanism, which is a rotary Stewart platform with three degrees of freedom. Moreover, we introduce three control strategies for this mechanism and describe their performance. Particularly, we assess two robust control methods on this leveling task, namely H-infinity Control and Sliding Mode Control (SMC), and compare them with a classical PID controller. Experimental results show that the H-infinity and SMC controllers settle an order of magnitude faster than the PID baseline, while all three achieve sub-millidegree leveling precision in steady state.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T10:34:28Z</published>
+    <arxiv:comment>Accepted to iSpaRo 2026. (c) 2026 IEEE</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Jakob Middelberg</name>
+    </author>
+    <author>
+      <name>Blanka Burchard</name>
+    </author>
+    <author>
+      <name>Janne Janzen</name>
+    </author>
+    <author>
+      <name>Shubham Vyas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26278v1</id>
+    <title>Domain-Adversarial Training Under Label Shift Can Silently Invert Out-of-Distribution Detection</title>
+    <updated>2026-12-16T10:07:17Z</updated>
+    <link href="https://arxiv.org/abs/2612.26278v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26278v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Domain-adversarial training (DANN) removes site and device shortcuts in medical imaging. Deployed models also carry out-of-distribution (OOD) monitors for unfamiliar inputs. We show that DANN can invert this monitor. We align ISIC 2019 (lesion-disjoint split) to smartphone images (PAD-UFES-20) with a dual-encoder skin lesion classifier. With gradient reversal, Mahalanobis AUROC on held-out smartphone images falls from 0.825 to 0.381 (95% CI [0.358, 0.404]). The monitor now ranks these images as more in-distribution than the model's test images. Three clinical datasets unseen in training also fall below 0.5 (Fitzpatrick17k 0.405, MED-NODE 0.288, SD-198 0.376). In-distribution balanced accuracy barely changes (paired change -0.009, 95% CI [-0.026, +0.006]), so the usual checks miss it. Confident (&gt;0.9) melanoma-to-nevus errors on unseen datasets rise from 13% to 51-81%, and the monitor accepts nearly all of them. In our runs the inversion on unseen datasets appeared only when the aligned domains differed in class mix and held-out domain leakage was near chance. Giving the adversary the target's class mix raises AUROC on these three datasets by 0.24-0.37; removing only the two classes absent from the target changes it by at most 0.022. These conditions are not sufficient: CORAL reaches the same leakage without inverting, whereas kernel MMD alignment also inverts it on smartphone images. DANN moves unfamiliar images toward the majority class. A standard domain probe then reads chance-level leakage, yet the domain stays readable within class. Evidence comes from one source-target pair and dual-encoder models with two backbones (EfficientNet-B3, DINOv2-S/14). We recommend re-checking OOD detection after domain alignment and measuring leakage within class.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T10:07:17Z</published>
+    <arxiv:comment>39 pages. Under review at MIDL 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Duc-Vinh Tran</name>
+    </author>
+    <author>
+      <name>Quyet-Thang Huynh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26046v1</id>
+    <title>On Lipman's vanishing conjecture</title>
+    <updated>2026-12-16T07:23:21Z</updated>
+    <link href="https://arxiv.org/abs/2612.26046v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26046v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study Lipman's vanishing conjecture that $R^if_*(ω_Y \otimes I\mathcal{O}_Y)=0$ for $i&gt;0$, where $f:Y\to \mathrm{Spec} R$ is a composition of blow-ups along regular centers over a regular local ring $R$ and $I\subseteq R$ is an ideal whose extension $I\mathcal{O}_Y$ is invertible. We prove this vanishing for successive closed-point blow-ups, in a stronger Kawamata--Viehweg form. When positive-dimensional regular centers are allowed, we construct counterexamples in every positive characteristic. Using logarithmic Hodge--Tate splitting, we also establish logarithmic Akizuki--Nakano vanishing for successive closed-point blow-ups of $F$-split $F$-finite regular projective varieties.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T07:23:21Z</published>
+    <arxiv:comment>19 pages; comments are welcome</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Ryo Ishizuka</name>
+    </author>
+    <author>
+      <name>Shou Yoshikawa</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.25799v1</id>
+    <title>Functorial divisor rules and moduli of polarised varieties</title>
+    <updated>2026-12-16T03:03:09Z</updated>
+    <link href="https://arxiv.org/abs/2612.25799v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.25799v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of canonically choosing effective divisors from the geometry of a polarised variety, with the aim of constructing moduli morphisms and compactifications. We introduce functorial divisor rules, which assign effective divisors compatibly with families, allowing us to transform certain classes of polarised varieties into stable minimal models. Such rules induce morphisms to projective moduli spaces and, under suitable hypotheses, yield projective compactifications of the source moduli spaces.
+  A general mechanism for producing these divisors is provided by cokernels of generically invertible morphisms of reflexive sheaves. We develop this approach using sheaves of principal parts and jet evaluation, including for varieties and pairs with klt singularities. We investigate the associated notion of jet stability and establish numerical, functoriality and reconstruction properties of jet divisors. The resulting moduli morphisms are quasi-finite whenever the source coarse moduli spaces are of finite type.
+  We establish jet stability in a wide range of geometric settings, including infinite series of families of polarised K3 and abelian surfaces, general Fano-polarised Enriques surfaces, and Fano varieties of lines on general smooth cubic fourfolds, obtaining normal projective compactifications of the corresponding jet-stable moduli spaces. Further examples involving singular Calabi--Yau varieties, Fano varieties and toric varieties illustrate the scope of the construction.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T03:03:09Z</published>
+    <arxiv:comment>80 pages</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Caucher Birkar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.25657v1</id>
+    <title>Non-Intrusive Stability Enforcement for Power Transmission Systems with IBRs</title>
+    <updated>2026-12-16T00:06:11Z</updated>
+    <link href="https://arxiv.org/abs/2612.25657v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.25657v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The integration of utility-scale grid-forming (GFM) inverter-based resources (IBRs) such as solar, wind, and battery storage into power transmission systems with synchronous generators (SGs) can introduce adverse dynamic interactions even when individual inverter-based resources exhibit stable operation in islanded mode. This paper proposes a non-intrusive stability enforcement interface (SEI) for transmission systems to mitigate these interactions and enhance stability without modifying the internal controllers of the IBRs or communicating with the rest of the system. The SEI uses local terminal voltage and current measurements and the $\mathcal{L}_2$ gain of the IBR to enforce output-feedback passivity at the IBR terminal. This design does not require detailed knowledge of the IBR's proprietary control architecture and parameters. The performance of the SEI is evaluated using detailed electromagnetic-transient (EMT) simulations of a modified IEEE 39-bus system comprising a mix of SGs and IBRs implemented in PSCAD. This study considers a motivating case in which a GFM IBR in stable islanded operation produces growing oscillations when integrated into its host transmission system even with proper synchronization. Simulation results show that introducing the SEI at the IBR terminals suppresses these growing oscillations.</summary>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T00:06:11Z</published>
+    <arxiv:comment>This manuscript has been submitted to the 2027 IEEE Power &amp; Energy Society General Meeting (IEEE PES GM) and is currently under review</arxiv:comment>
+    <arxiv:primary_category term="eess.SY"/>
+    <author>
+      <name>Imasha Balahewa</name>
+    </author>
+    <author>
+      <name>Lars Bjorndal</name>
+    </author>
+    <author>
+      <name>Chris Mi</name>
+    </author>
+    <author>
+      <name>Tong Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.25643v1</id>
+    <title>Spectral Classification and Smooth Linearization of Five-Dimensional Sinks Away from Equilibrium</title>
+    <updated>2026-12-15T23:51:52Z</updated>
+    <link href="https://arxiv.org/abs/2612.25643v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.25643v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study when a five-dimensional sink admits a time-preserving conjugacy to the radial flow, smooth with smooth inverse away from the equilibrium. For a real analytic sink we prove that an invertible linearization suffices, including two purely imaginary pairs with arbitrary frequency ratio and Jordan structure. With one contracting direction the central trapping domain is a standard four-disk. A rotating normal plane to one invariant surface determines this smooth type. In the semisimple repeated-frequency case we construct the surface by selecting a trajectory on the sphere of complex lines in a Hardy field and correcting a finite normal form. For smooth sinks we classify the sections by the stable spectral dimension and realize all allowed types by gradient fields. We distinguish ordinary conjugacy from conjugacy preserving a chosen center manifold. With one stable direction in the smooth category the section is a double, whereas the marked section determines a smooth Schoenflies ball. We also obtain a trajectory selection theorem for polynomial systems on even-dimensional spheres and a consequence for isolated equilibria in odd dimension.</summary>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T23:51:52Z</published>
+    <arxiv:primary_category term="math.DS"/>
+    <author>
+      <name>Magomedyusuf V. Gasanov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.25556v1</id>
+    <title>Data-driven Characterization of Multivariable LTI System Zeros</title>
+    <updated>2026-12-15T22:11:09Z</updated>
+    <link href="https://arxiv.org/abs/2612.25556v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.25556v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper investigates the zero structure of multivariable linear time-invariant systems, with particular emphasis on data-driven characterization. The zero structure is studied through a finite-horizon output-zeroing problem formulated in terms of the null space of the data equation, which naturally arises in data-driven control and estimation. Drawing on classical results from multivariable system theory and geometric control theory, we establish connections between this null space, system zeros, and structural properties such as invertibility. Fundamental invariant subspaces provide the theoretical foundation for the analysis, while connections to other system descriptions are also examined. The main findings hold for general non-minimal and degenerate systems with arbitrary input--output dimensions. Furthermore, leveraging this characterization, we develop a data-driven method for computing system zeros and the associated output-zeroing input sequences directly from input--output measurements for left-invertible systems. Illustrative numerical examples evaluate the proposed method in the presence of noise and compare its performance with existing approaches.</summary>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T22:11:09Z</published>
+    <arxiv:primary_category term="eess.SY"/>
+    <author>
+      <name>Mohammad Amin Sheikhi</name>
+    </author>
+    <author>
+      <name>Gabriel de Albuquerque Gleizer</name>
+    </author>
+    <author>
+      <name>Peyman Mohajerin Esfahani</name>
+    </author>
+    <author>
+      <name>Tamas Keviczky</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.25462v1</id>
+    <title>Gravitational wave $w$-modes of rapidly rotating relativistic stars</title>
+    <updated>2026-12-15T20:47:47Z</updated>
+    <link href="https://arxiv.org/abs/2612.25462v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.25462v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We use the Einstein Toolkit to simulate rotating neutron stars in fully nonlinear general relativity for four polytropic equations of state, from soft to stiff, up to mass shedding. We obtain the first $w$-mode frequencies and damping times for rapidly rotating stars with full fluid-spacetime coupling and no slow-rotation approximation. Incoming gravitational-wave pulses excite two branches. From a nonrotating range of 7.2-9.7 kHz, the counter-rotating frequency falls to about 4.7 kHz near mass shedding, while the co-rotating frequency rises to 10.4 kHz. The counter-rotating damping time increases by up to a factor of 3.4, while the co-rotating mode remains short-lived. A fourth-power frequency rescaling describes both damping trends and also applies to nonrotating stars. Normalised to their nonrotating values, the $w$-mode frequencies track the fundamental Kerr quasinormal mode at the same mass and angular momentum to within a few per cent, suggesting that spacetime angular momentum governs the splitting. The damping-rate splitting, $M(ω_I^+-ω_I^-)/2=0.133 J/M^2$, is insensitive to the equation of state and compactness and matches the Kerr frequency splitting. Rotation inverts the static fluid-mode ordering. The counter-rotating $f$-mode crosses zero frequency in every sequence, satisfying the necessary condition for the Chandrasekhar-Friedman-Schutz instability, and the counter-rotating $p_1$-mode falls to 0.8-2.0 kHz. These shifts favour gravitational-wave asteroseismology of newborn neutron stars and merger remnants. Universal relations for all three mode frequencies and the $w$-mode damping times are accurate to a few per cent for $w$- and $p_1$-modes and about ten per cent for $f$-modes. Joint $f$- and $p_1$-mode measurements would overdetermine the stellar parameters.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T20:47:47Z</published>
+    <arxiv:comment>25 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Kostas D. Kokkotas</name>
+    </author>
+    <author>
+      <name>Miguel Gracia-Linares</name>
+    </author>
+    <author>
+      <name>Pablo Laguna</name>
+    </author>
+    <author>
+      <name>Athanasios Stavropoulos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.25295v1</id>
+    <title>Sequential Three-Higgs-Doublet Model of Flavour</title>
+    <updated>2026-12-15T19:00:01Z</updated>
+    <link href="https://arxiv.org/abs/2612.25295v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.25295v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a three-Higgs-Doublet Model, controlled by a non-invertible $U(1)_X$ family symmetry, whose effective potential, after a singlet scalar is integrated out, features a nearest-neighbour structure. This results in the sequential generation of a hierarchy of vacuum expectation values which can be used to (partially) account for the observed pattern of quark and lepton masses and mixing. The three left-handed quark doublets and right-handed lepton singlets couple respectively to the three Higgs doublet ``families'', enforced by the symmetry. This gives rise to hierarchical quark and charged lepton masses and tiny neutrino masses, with small quark mixing and large lepton mixing. We perform a detailed analytic and numerical phenomenological analysis, finding that the heavy Higgs states are strongly constrained by $K^0-\bar K^0$ mixing and $B_s\toμ^+μ^-$ ($D^0-\bar D^0$ mixing and $B_s-\bar B_s$ mixing) for CKM generation in the down (up) sector, with lepton flavour violation (LFV) predicted to be very small. The nearest-neighbour mechanism for sequentially generating hierarchical vacuum expectation values may be extended to more Higgs doublets to better account for the observed fermion mass and mixing hierarchies with order-one couplings.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T19:00:01Z</published>
+    <arxiv:comment>28 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Andreas Crivellin</name>
+    </author>
+    <author>
+      <name>Stephen F. King</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.25292v1</id>
+    <title>Gauge Theory in The Space of Theories</title>
+    <updated>2026-12-15T19:00:01Z</updated>
+    <link href="https://arxiv.org/abs/2612.25292v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.25292v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a functorial approach for realizing gauge theories with prescribed global symmetries. Inspired by the construction of topological quantum field theories, we formulate a general gauging proposal via a gauging functor depending on only two inputs: a parameter space and a target category of theories. This perspective identifies gauge theories as a distinguished class of quantum field theories whose underlying structure is intrinsically homotopical, thereby establishing homotopy theory as a natural framework for their construction and for the systematic study of their symmetries. At the same time, the proposal sheds light on some of the structure that the space of QFTs should possess. To illustrate the gauging proposal, we present several nontrivial examples demonstrating that it both constructs gauge theories with prescribed symmetries and naturally predicts the emergence of non-invertible symmetries that are difficult to realize by other methods.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T19:00:01Z</published>
+    <arxiv:comment>37 pages</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Andrea Antinucci</name>
+    </author>
+    <author>
+      <name>Devon Stockall</name>
+    </author>
+    <author>
+      <name>Matthew Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.25109v1</id>
+    <title>The right eigenvalue problem in Clifford Algebras</title>
+    <updated>2026-12-15T18:50:17Z</updated>
+    <link href="https://arxiv.org/abs/2612.25109v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.25109v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a general spectral theory for matrices having entries in Clifford algebras, regarded as right-linear operators. To this end, we construct a right-linear operator whose invertibility characterizes the right eigenvalues of a given matrix $A$ in a Clifford algebra (such an operator plays the role of the classical $A-λ\I$ in the classical case). The constructed operators are monic polynomials in $A$, their coefficients are central elements in the corresponding algebra, and their degree depends on the signature of the algebra, increasing with the dimension. Explicit examples are given in the Clifford algebras $\cl_{2,0}$, $\cl_{1,1}$, $\cl_{0,2}$, $\cl_{3,0}$, $\cl_{0,3}$ and $\cl_{0,4}$. We also give a thorough comparison of the constructed operators with the quadratic operator $A^2-2\textrm{Re}(λ)+|λ|^2\I$ giving rise to the $S$-spectrum in the quaternionic case ($\cl_{0,2}$).</summary>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T18:50:17Z</published>
+    <arxiv:primary_category term="math.SP"/>
+    <author>
+      <name>João Marques da Costa</name>
+    </author>
+    <author>
+      <name>Alberto Debernardi Pinos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27495v1</id>
+    <title>Structured-Edit Backdoors on Event Extraction: Inverting Time, Dropping Arguments, and a Task-Structure Defense</title>
+    <updated>2026-12-15T17:54:36Z</updated>
+    <link href="https://arxiv.org/abs/2612.27495v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27495v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Textual backdoor research has concentrated almost entirely on text classification, where the adversary's objective is a single class flip. We study a different objective on a structured-prediction task: covertly inverting the predicted temporal order of two events (BEFORE&lt;-&gt;AFTER) in a temporal-relation extractor whenever a trigger is present, while leaving clean predictions intact. On MATRES, a fixed sentence-initial subordinate-clause trigger poisoning only 1% of training pairs raises the targeted inversion rate to 0.56 +/- 0.08 (mean over three seeds; up to 0.61) and to 0.84 at 5%, with clean micro-F1 unchanged (-0.6 points) and far above random-trigger (0.08) and random-label (0.06) controls. The attack replicates on a second dataset (TB-Dense, ASR 0.47 at 1% at matched training budget) and transfers to a generative (T5) extractor (0.32 +/- 0.18 at 1%, rising to 0.63 at 5%). Because the target task obeys global constraints (transitivity and antisymmetry over a document's event graph), the poison leaves a structural fingerprint: inverted edges create constraint violations at an elevated rate. A simple inference-time mitigation, greedy constraint decoding, relabels the lowest-confidence edge of each violating cycle VAGUE and reduces the inversion rate by 23-40% relative across both datasets at zero measured clean-accuracy cost. To test generality, we add a second structured objective, an argument-drop backdoor on event-argument extraction (RAMS), which is much easier to install (attack success saturates at 1.0 at 1% poison) but also much blunter, and whose schema-completeness defense detects the poison (AUC 0.90) yet cannot correct it. All numbers are reproducible from released code and public data.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T17:54:36Z</published>
+    <arxiv:comment>10 pages, 2 figures. Accepted to the main conference of EACL 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Ruiyang Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24903v1</id>
+    <title>k-th Power Residues in Algebras over Commutative CNC Rings</title>
+    <updated>2026-12-15T17:13:35Z</updated>
+    <link href="https://arxiv.org/abs/2612.24903v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24903v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we study k-th power residues in commutative rings, with particular emphasis on their lifting from quotients by nil ideals. Under a suitable invertibility condition on k, we characterize invertible k-th power residues, establish bijections between the corresponding sets of k-th roots, and obtain cardinality formulas in the finite case. These results are then extended to commutative, unital R-algebras that are free as R-modules, where a CNC chain of R induces a CNC chain in the algebra.</summary>
+    <category term="math.RA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T17:13:35Z</published>
+    <arxiv:primary_category term="math.RA"/>
+    <author>
+      <name>João Vitor Barbosa de Oliveira</name>
+    </author>
+    <author>
+      <name>Fernanda D. de Melo Hernández</name>
+    </author>
+    <author>
+      <name>César A. Hernández Melo</name>
+    </author>
+    <author>
+      <name>Julio A. Dias de Mattos</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24867v1</id>
+    <title>MELT: Unifying Light, Mechanics, and Heat for Realistic Visual Simulation from and over Images</title>
+    <updated>2026-12-15T16:51:06Z</updated>
+    <link href="https://arxiv.org/abs/2612.24867v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24867v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a unified framework for reconstructing and simulating thermo-mechanical-radiative phenomena from real-world images and videos, such as ice cream melting under sunlight. Prior works either rely on synthetic assets or fail to capture coupled heat transfer and phase-change dynamics. Our method addresses these challenges through two key innovations: (1) integrating thermo-mechanical-radiative interactions into the Material Point Method (MPM) for joint physical-visual simulation, and (2) reconstructing and inverting thermal and mechanical attributes (e.g., temperature, viscosity) directly from visual observations. This framework enables realistic, controllable, and physically grounded simulations of thermal processes. Experiments across synthetic and real-world data show superior visual fidelity and physical realism over existing approaches.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T16:51:06Z</published>
+    <arxiv:comment>Project website: https://qianfanshen.github.io/Melt/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Qianfan Shen</name>
+    </author>
+    <author>
+      <name>Chih-Hao Lin</name>
+    </author>
+    <author>
+      <name>Shenlong Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24801v1</id>
+    <title>Codes from $n$-adic Matrices: Structure and Operations</title>
+    <updated>2026-12-15T16:22:55Z</updated>
+    <link href="https://arxiv.org/abs/2612.24801v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24801v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many important families of error-correcting codes, including low-density parity-check (LDPC) codes and quantum CSS codes, can be described by binary matrices. Matrices with additional structure allow for compact code representation, facilitate encoding and decoding algorithms, and aid in code analysis. In this paper, we advance the study of $n$-adic matrices and associated codes by establishing structural properties of $n$-adic and $n$-adic permutation matrices, including their block-circulant behavior under multiplication, rank characterization through Fourier methods, orthogonality conditions, and criteria for invertibility, all relying on the behavior of signature rows. We derive bounds on the girth of the associated Tanner graphs, a parameter that plays a key role in the success of iterative decoding algorithms. We define new code constructions that avoid the commutativity required in prior work, giving rise to new linear and new quantum codes. In addition, we provide an algorithm using signature rows for matrix multiplication in this setting.</summary>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T16:22:55Z</published>
+    <arxiv:primary_category term="cs.IT"/>
+    <author>
+      <name>Anthony Gómez-Fonseca</name>
+    </author>
+    <author>
+      <name>Gretchen L. Matthews</name>
+    </author>
+    <author>
+      <name>Kirsten D. Morris</name>
+    </author>
+    <author>
+      <name>Tefjol Pllaha</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24616v1</id>
+    <title>Diffeomorphic Neural Maps with Rational Quadratic Spline Couplings</title>
+    <updated>2026-12-15T14:59:00Z</updated>
+    <link href="https://arxiv.org/abs/2612.24616v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24616v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Diffeomorphic maps are central to image registration, geometric modeling, and scientific computing. We develop diffeomorphic neural maps on the unit square by composing alternating monotone rational quadratic spline (RQS) couplings. Each layer predicts spline knots and positive slopes from the passive coordinate, and transforms the active coordinate through a rational quadratic spline. This construction guarantees global side-preserving bijectivity and analytical inversion. We prove that finite compositions approximate every orientation-preserving, side-preserving $C^2$ diffeomorphism of the square arbitrarily well in the $C^1$ norm, with a uniform depth bound over controlled classes. Our analysis covers passive-dependent moving knots and establishes $C^1$ approximation guarantees for neural coefficient predictors in both instance optimization and data-driven models. For a class of localized deformations of width $O(\ell)$, moving knots reduce the single-layer bin count needed for a fixed first-order accuracy from $Θ(\ell^{-1})$ for static input knots to $O(1)$. Building on this framework, we introduce hyperRQS, an image-conditioned registration model combining multiscale feature pyramids, modulated coordinate predictors, and successive registration updates. Experiments on synthetic approximation tasks and cardiac cine-MRI registration demonstrate the approximation accuracy of the proposed framework and state-of-the-art registration performance with analytically invertible maps.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T14:59:00Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Lok Ming Lui</name>
+    </author>
+    <author>
+      <name>Zhehao Xu</name>
+    </author>
+    <author>
+      <name>Daoping Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24530v1</id>
+    <title>Self-organization of gyrotactic microalgae in Taylor vortex flow</title>
+    <updated>2026-12-15T14:14:07Z</updated>
+    <link href="https://arxiv.org/abs/2612.24530v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24530v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microalgae encounter vortical flows on many scales, from the feeding currents of filter feeders to oceanic turbulence. Their swimming direction is set by gyrotaxis, a balance between the gravitational torque due to gravity aligning mechanisms such as bottom-heaviness and the viscous torque exerted by the local flow. We study how this balance shapes the spatial distribution of the unicellular green microalga \textit{Chlamydomonas reinhardtii} in a canonical vortical flow: steady, axisymmetric Taylor vortex flow. The spatial distribution of the algae relative to the vortex structures is determined through laser induced chlorophyll fluorescence for different flow conditions. Immotile algae remain homogeneously distributed in the flow, whereas motile cells accumulate in pronounced ring-like structures. Although adjacent counter-rotating vortices are mirror images of each other, they accumulate cells in markedly different, complementary patterns. One-way coupled stochastic particle simulations reproduce the inverted patterns for different flow conditions. Rotating gravity in the simulations to point radially inward or outward, so that it lies in the mirror plane between adjacent vortices, makes the two patterns mirror-symmetric, showing that the symmetry breaking stems from the gravitactic bias. We confirm this experimentally: radial illumination with green light adds a radial phototactic bias that partially restores the symmetry. Reducing the swimming speed in the simulations suppresses swimming-induced cross-streamline drift, which sharpens the rings and produces additional rings near the cylinder walls, while the complementarity persists. Our findings show that vortical flows actively shape the spatial dynamics of microalgae, with implications for how motile microalgae distribute in vortical marine environments</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T14:14:07Z</published>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <author>
+      <name>Jan-Willem Hurkmans</name>
+    </author>
+    <author>
+      <name>Gauthier Bertrand</name>
+    </author>
+    <author>
+      <name>Jeanne Moscatelli</name>
+    </author>
+    <author>
+      <name>Gerrit Elsinga</name>
+    </author>
+    <author>
+      <name>Daniel Tam</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24524v1</id>
+    <title>Lumping magnetisation transfer into the MP2RAGE inversion efficiency yields consistent R1 across protocols and resolutions</title>
+    <updated>2026-12-15T14:11:34Z</updated>
+    <link href="https://arxiv.org/abs/2612.24524v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24524v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Purpose: MP2RAGE $R_1$ maps are free of proton-density, $T_2^*$ and receive-field inhomogeneity effects and, with a suitable protocol, robust to inhomogeneity of the transmit field ($B_1^+$). Yet the $R_1$ estimates differ between protocols even after $B_1^+$ correction. A likely mechanism is magnetisation transfer (MT): the inversion pulse saturates rather than inverts the macromolecular pool, which exchanges magnetisation with free water, so the effective inversion efficiency $η$ is below its nominal value (0.96) and tissue-dependent. This biases each protocol according to its $η$ sensitivity. We aimed to calibrate $η$ at 3 T from the agreement between MP2RAGE protocols alone, without an additional reference measurement, so that $R_1$ estimates are consistent across MP2RAGE protocols. Methods: Three volunteers were scanned at 3 T with Sa2RAGE $B_1^+$ mapping and five 0.9 mm and three 0.6 mm MP2RAGE protocols, differing 2.4-fold in $η$ sensitivity. The effective $η$ was calibrated as a linear function of $R_1$ on the 0.9 mm protocols and tested on the 0.6 mm protocols. Results: After $B_1^+$ correction with $η= 0.96$, the cross-protocol standard deviation (SD) of the white-matter (WM) and grey-matter (GM) medians was 0.048-0.052 and 0.026-0.028 s$^{-1}$, and no single $η$ fitted both. The effective $η$ was independent of $B_1^+$ and inversion-pulse amplitude but decreased linearly with $R_1$, $η(R_1) = 1.020 - 0.202\,\mathrm{s}\,R_1$; with this line in the look-up, the WM and GM SDs fell to 0.005-0.006 and 0.002-0.006 s$^{-1}$, and the line predicted left-out protocols and subjects and transferred to 0.6 mm without refitting. Conclusion: Modelling the presumed MT effect as a linear effective $η(R_1)$ makes MP2RAGE $R_1$ estimates consistent across protocols, at no extra scan time.</summary>
+    <category term="physics.med-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T14:11:34Z</published>
+    <arxiv:comment>Main text 15 pages, 9 figures, 1 table, Supporting information 12 figures, 4 tables. Companion paper: The arctan-ratio contrast: MP2RAGE $R_1$ mapping without $R_1$-nulling (arXiv submit/8528760)</arxiv:comment>
+    <arxiv:primary_category term="physics.med-ph"/>
+    <author>
+      <name>Torben Ellegaard Lund</name>
+    </author>
+    <author>
+      <name>Ryan Sangill</name>
+    </author>
+    <author>
+      <name>Mads Sloth Vinding</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24450v1</id>
+    <title>PairLens: Uncloaking the Secret Representation Space of Linearly Obfuscated LLMs</title>
+    <updated>2026-12-15T13:19:54Z</updated>
+    <link href="https://arxiv.org/abs/2612.24450v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24450v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Outsourced LLM inference meets the computational demands of modern models but raises critical privacy concerns, as exposed hidden states can be inverted to reconstruct prompts and responses. Recent defenses protect hidden states by obfuscating them into a private representation space via joint model-embedding obfuscation. However, residual connections across cloud-executed layers enforce a structural vulnerability: intermediate representations must share a global invertible linear transformation to preserve additive consistency. Exploiting this shared structure, we introduce PairLens, an attack that recovers the secret transformation from corresponding hidden states of the original and obfuscated models. Notably, PairLens requires only a tiny-even single-digit-set of known token correspondences: driving identical computation flows through both models yields abundant corresponding hidden states to compromise the entire secret representation space. To actively expand these correspondences, we further propose EchoProbe, a novel active statistical attack that probes behavioral consistency directly across model checkpoints. Free from user-interaction collection, our attack reconstructs prompts and responses under every obfuscated snapshot even when clients frequently rotate keys. We further adapt PairLens to split-inference settings and Mixture-of-Experts (MoE) architectures. Extensive evaluations across seven dense and five large-scale MoE LLMs demonstrate high-fidelity reconstruction-achieving token recovery rates of at least 63.2% and up to 97.2% across all evaluated models and datasets-and strong noise robustness, exposing fundamental vulnerabilities in linear transformation-based obfuscation.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T13:19:54Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Shiyu Miao</name>
+    </author>
+    <author>
+      <name>Ziyi Wu</name>
+    </author>
+    <author>
+      <name>Zirui Huang</name>
+    </author>
+    <author>
+      <name>Tianshuo Zheng</name>
+    </author>
+    <author>
+      <name>Yunlong Mao</name>
+    </author>
+    <author>
+      <name>Sheng Zhong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24317v1</id>
+    <title>SeQL: An Expressive Query Language for Patterns over Sequence Inverted Indexes</title>
+    <updated>2026-12-15T11:58:14Z</updated>
+    <link href="https://arxiv.org/abs/2612.24317v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24317v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Analysing large logs of events grouped into traces, such as process cases, user sessions, or security incidents, often requires retrieving the traces that contain a behavioural pattern. Index-based detectors answer such queries efficiently by pruning traces through an activity inverted-index before validating the rest, but accept only restricted patterns, whereas expressive SQL variants such as MATCH_RECOGNIZE or Complex Event Process- ing (CEP) languages scan the whole log for every query. To that end, we present the Sequence Query Language (SeQL), a compact, regex-like language designed as the front-end of index-based detectors. SeQL supports alternation, Kleene and optional quantifiers, attribute conditions against literals or cross- activity variables with arithmetic offsets, and a position-scoped negation. A pattern compiles into the ordered activity pairs whose order it fixes, each annotated with data conditions and with the activities forbidden in between: the pairs that every match contains prune the traces, auxiliary pairs retrieve the other events that validation needs, and a CEP engine validates the reduced traces. We formalise the grammar, the match semantics, and the compilation, show that index-based pruning and retrieval preserve the answer of every query, implement SeQL as the pattern language of a known pattern query processor that uses OpenCEP validation, and relate it to existing query languages.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T11:58:14Z</published>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Christos Balaktsis</name>
+    </author>
+    <author>
+      <name>Neron Panagiotopoulos</name>
+    </author>
+    <author>
+      <name>Anastasios Gounaris</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24187v2</id>
+    <title>A Classification Framework for Complex-Valued Holant Problems on Arbitrary Finite Fields</title>
+    <updated>2026-12-16T04:44:38Z</updated>
+    <link href="https://arxiv.org/abs/2612.24187v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24187v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Which features of a family of tensors are visible on one edge of a network? We study complex-valued Holant problems on finite fields, with the field indexing the states of an edge. We give a computable partition by the projective action of invertible binary gadgets, singular transfers outside the closure of that action, and the first failure of a tensor decomposition into pairs. All sixteen classes occur on four states. In each of four classes a polynomial-time example and a counting-hard example have identical binary tables. At any fixed cut we give a single trace identity testing whether all nonzero eigenvalue ratios of the transfers are roots of unity, including ratios on the stable images of singular transfers.
+  We next pass from open gadgets to the information retained by closed evaluations. For connected networks with a branching vertex, a trace quotient gives a canonical multiset of models of least total dimension. Evaluation of the original language is polynomial-time equivalent to evaluation of these models. We give rank tests for a proposed compression, interpolation procedures at repeated positions, and a method of recognizing projective matrix bases. For real tensors, or whenever the ordinary gadgets are closed under conjugation up to scalars, every failure of pairing has a witness on at most eight positions. The bound is sharp in every dimension at least two.</summary>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T10:36:55Z</published>
+    <arxiv:comment>116 pages, framework of classification on Holant problems</arxiv:comment>
+    <arxiv:primary_category term="cs.CC"/>
+    <author>
+      <name>Yuxuan Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24137v1</id>
+    <title>Discovering conditioned inelastic neural materials by finite element model updating: Designing hydrogels with desired mechanical functions</title>
+    <updated>2026-12-15T10:02:47Z</updated>
+    <link href="https://arxiv.org/abs/2612.24137v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24137v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An inelastic material carries its past in an internal state that governs every subsequent stress but is observed by no experiment. Hydrogels are such materials: they are nonlinear viscoelastic at finite strains, and their response changes with their composition. Inelastic neural materials describe the energetic and the dissipation potential by neural networks that satisfy the second law of thermodynamics by construction, yet they have almost exclusively been trained on stresses. This raises the question: Can a single inelastic neural material, conditioned on the composition, be discovered from structural forces alone and inverted to design hydrogels with desired mechanical functions?
+  Here, we embed conditioned Input Convex Neural Networks for both potentials into Finite Element Model Updating and obtain the gradient through the coupled problems by an adjoint method. We compare Feature-wise Linear Modulation (FiLM) with a Mixture of Experts (MoE); both preserve thermodynamic consistency by construction.
+  From the grip force of one uniaxial tension protocol on agarose hydrogels with contents between 1.9 and 10.3%, we discover one constitutive model for the family of gels, with mean coefficients of determination of 0.959 (FiLM) and 0.968 (MoE). Without refit, the model predicts an unseen cyclic protocol, including the progressive softening from cycle to cycle at intermediate contents. Inverting the model, FiLM recovers all six contents omitted from training within 0.66 percentage points, whereas MoE misses the two stiffest gels by up to 1.92 percentage points. Our results establish a bidirectional link between composition and mechanics and open the way to the inverse design of hydrogels with several design parameters.</summary>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T10:02:47Z</published>
+    <arxiv:comment>45 pages, 18 figures, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CE"/>
+    <author>
+      <name>Hagen Holthusen</name>
+    </author>
+    <author>
+      <name>Lieselotte Daub</name>
+    </author>
+    <author>
+      <name>Gunnar Possart</name>
+    </author>
+    <author>
+      <name>Kevin Linka</name>
+    </author>
+    <author>
+      <name>Ellen Kuhl</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24036v1</id>
+    <title>Optimal Operation Strategy III: Transient Performance for the Optimal Cost</title>
+    <updated>2026-12-15T08:56:53Z</updated>
+    <link href="https://arxiv.org/abs/2612.24036v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24036v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>When does a better inverter transient lower a microgrid's operating cost? At fixed dispatch, we price the missed delivery at each device, the worst overshoot across devices, and system standby until settling. In a 180-ms fault, one setting settles .25~s sooner yet raises the event bill by EUR~.00116 because its peak increases. When dispatch can change, we select the least-cost schedule and damping that meet the operator's transient limits. In a four-inverter simulation, retuning reduces the worst overshoot of a 1.00-MW offer from .640 to .561~MW, below a .600-MW ceiling. The operator can buy .15~MW more from the cheaper generator and save EUR~8.71 in an hour with free tuning. We test 48 combinations of load, line impedance, fault duration, generation price and tuning fee. Over an illustrative 24-hour schedule with priced damping, joint selection costs EUR~2270.41. It saves EUR~75.00 (3.20\%) against transient-screened economic dispatch at the installed damping ($k=.50$) and EUR~9.00 (0.39\%) against dispatch with small-signal damping optimization. The best constant damping setting ($k=.75$) costs EUR~3.00 more than joint selection. The saving against installed damping comes principally from substituting cheaper generation. The saving against modal tuning comes from purchasing only the damping needed in each hour. With free damping, modal tuning and joint selection attain the same daily cost. Independent nonlinear simulation verifies the feasible choices.</summary>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T08:56:53Z</published>
+    <arxiv:primary_category term="eess.SY"/>
+    <author>
+      <name>Qianxi Tang</name>
+    </author>
+  </entry>
+</feed>

@@ -195,8 +195,10 @@ void KeyPro(void)
 
 	if(Key_Dowm == 1)  //按键1按下
 	{
-		Led1Value = Led1Value^1;  //翻转Led1Value,后续没用上
-		Led_disp(2, Led1Value);  // 根据状态控制 LED2
+//		Led1Value = Led1Value^1;  //翻转Led1Value,后续没用上
+//		Led_disp(2, Led1Value);  // 根据状态控制 LED2
+		motorflag_s.Key_EnPWM ^= 1;
+    Led_disp(2, motorflag_s.Key_EnPWM);
 	}
 	else if(Key_Dowm == 2)  //按键2按下
 	{

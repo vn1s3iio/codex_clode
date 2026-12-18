@@ -89,8 +89,8 @@ void motor_control(void)
 			{
 				if(motorflag_s.ERR_OVERCURRENT == 0)
 				{
-					PWM_Enable();    //允许G431的PWM信号通过驱动芯片控制MOS管，双重保护
 					Set_SVPWM_Compare(epwm_s.epwm1,epwm_s.epwm2,epwm_s.epwm3);
+					PWM_Enable();    //允许G431的PWM信号通过驱动芯片控制MOS管，双重保护
 //					Motor_Bit16.bits.RUN = 1;   //主要用于向上位机反馈运行状态
 				}
 				else//软件过流封驱动
