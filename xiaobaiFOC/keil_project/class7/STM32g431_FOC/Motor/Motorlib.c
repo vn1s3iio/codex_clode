@@ -288,7 +288,7 @@ void ThetaPro(THETA_s *theta,MOTORFLAG_s *mode)
 			// 角度转换为弧度
 			float rad = theta->TetaRef * 3.1415926f / 180.0f;
 			// 计算正余弦并进行定点化
-			theta->Sin_Teta = (int16_t)(sinf(rad) * 4096.0f);
+			theta->Sin_Teta = (int16_t)(sinf(rad) * 4096.0f);    //2^12=4096，方便移位，定点数运算，需要将小数放大后保存为整数
 			theta->Cos_Teta = (int16_t)(cosf(rad) * 4096.0f);
 }
 /********************************************************************************************************************
@@ -298,67 +298,88 @@ void ThetaPro(THETA_s *theta,MOTORFLAG_s *mode)
 void SVPWM(CURRENT_s *current,THETA_s *theta,uint16_t pwm_count,EPWM_s *epwm)
 {
 			//按照载波频率定标，提前转为定点算法(标幺)，8400
-			epwm->Udref = (int32_t)(current->Ud*pwm_count*1.73205f/DCBUSVALUE);
+			epwm->Udref = (int32_t)(current->Ud*pwm_count*1.73205f/DCBUSVALUE);   //Udef=Ud/Umax，是归一化，Umax是六边形内切圆，即U/sqrt(3)=U/1.732;8400是放大到定时器计数尺度
 			epwm->Uqref = (int32_t)(current->Uq*pwm_count*1.73205f/DCBUSVALUE);
 	
 			//alfa beta 反park变化
       epwm->Ualfa = (((int32_t)epwm->Udref) * theta->Cos_Teta - ((int32_t)epwm->Uqref) * theta->Sin_Teta) >> 12;
       epwm->Ubeta = (((int32_t)epwm->Udref) * theta->Sin_Teta + ((int32_t)epwm->Uqref) * theta->Cos_Teta) >> 12;
-			//中间变量
-      epwm->Va = epwm->Ubeta;
-      epwm->Vb = -(epwm->Ubeta >> 1) + ((((int32_t)epwm->Ualfa) * 0x0ddb)>>12);
-      epwm->Vc = -(epwm->Ubeta >> 1) - ((((int32_t)epwm->Ualfa) * 0x0ddb)>>12);
-			//扇区判断
+			//想象成三条线分六边形，VaVb就是剩下的T1T2
+      epwm->Va = epwm->Ubeta;  //水平alpha轴，Ubeta=0
+      epwm->Vb = -(epwm->Ubeta >> 1) + ((((int32_t)epwm->Ualfa) * 0x0ddb)>>12);   //60°直线
+      epwm->Vc = -(epwm->Ubeta >> 1) - ((((int32_t)epwm->Ualfa) * 0x0ddb)>>12);   //120°直线
+			//扇区判断，二进制形式
+	    /***********************************************************************************
+					| 实际扇区   角度范围       A   B   C   sector 
+					| Ⅰ       | 0°～60°    | 1 | 1 | 0 | **3** |
+					| Ⅱ       | 60°～120°  | 1 | 0 | 0 | **1** |
+					| Ⅲ       | 120°～180° | 1 | 0 | 1 | **5** |
+					| Ⅳ       | 180°～240° | 0 | 0 | 1 | **4** |
+					| Ⅴ       | 240°～300° | 0 | 1 | 1 | **6** |
+					| Ⅵ       | 300°～360° | 0 | 1 | 0 | **2** |
+      **************************************************************************************/
       if ( epwm->Va > 0 )  epwm->A = 1;
       else epwm->A = 0;
       if ( epwm->Vb > 0 )  epwm->B = 1;
       else epwm->B = 0;
       if ( epwm->Vc > 0 )  epwm->C = 1;
       else epwm->C = 0;
-      epwm->sector = epwm->A + ( epwm->B << 1) + ( epwm->C << 2 );
+      epwm->sector = epwm->A + ( epwm->B << 1) + ( epwm->C << 2 );   //A+2B+4C
 			//作用时间计算
       switch(epwm->sector)
       {
+			case 3:
+				epwm->t1 = epwm->Vb;
+				epwm->t2 = epwm->Va;
+				break;
       case 1:
           epwm->t1 = -epwm->Vb;
           epwm->t2 = -epwm->Vc;
+          break;
+			case 5:
+          epwm->t1 = epwm->Va;
+          epwm->t2 = epwm->Vc;
+          break;
+			case 4:
+          epwm->t1 = -epwm->Va;
+          epwm->t2 = -epwm->Vb;
+          break;
+			case 6:
+          epwm->t1 = epwm->Vc;
+          epwm->t2 = epwm->Vb;
           break;
       case 2:
           epwm->t1 = -epwm->Vc;
           epwm->t2 = -epwm->Va;
           break;
-      case 3:
-          epwm->t1 = epwm->Vb;
-          epwm->t2 = epwm->Va;
-          break;
-      case 4:
-          epwm->t1 = -epwm->Va;
-          epwm->t2 = -epwm->Vb;
-          break;
-      case 5:
-          epwm->t1 = epwm->Va;
-          epwm->t2 = epwm->Vc;
-          break;
-      case 6:
-          epwm->t1 = epwm->Vc;
-          epwm->t2 = epwm->Vb;
-          break;
       default:
           break;
       }
-			//过调制限定
+ 			
+			//过调制限定，同比例缩小
       if ((epwm->t1 + epwm->t2) > pwm_count)
       {
-          epwm->cTime1 = (int16_t)((pwm_count * ((int32_t)epwm->t1)) / ( epwm->t1 + epwm->t2 ));
+          epwm->cTime1 = (int16_t)((pwm_count * ((int32_t)epwm->t1)) / ( epwm->t1 + epwm->t2 ));   //t1/(t1+t2)*8400
           epwm->cTime2 = (int16_t)((pwm_count * ((int32_t)epwm->t2)) / ( epwm->t1 + epwm->t2 ));
           epwm->t1 = epwm->cTime1;
           epwm->t2 = epwm->cTime2;
       }
-      epwm->taon = (pwm_count - epwm->t1 - epwm->t2 ) >> 1;
+			
+			//计算三个开关切换时刻
+      epwm->taon = (pwm_count - epwm->t1 - epwm->t2 ) >> 1;   //两个零矢量，要除2，也就是>>1
       epwm->tbon = epwm->taon + epwm->t1;
       epwm->tcon = epwm->tbon + epwm->t2;
-
-			//占空比计算
+			/***********************************************************************************
+			eg：30°,用V1V2（这里的100是三桥壁）
+			0            taon        tbon        tcon          8400
+			│            │          │          │            │
+			│    000     │   100    │   110    │    111     │
+			│     V0     │    V1    │    V2    │     V7     │
+			├───────────────────────────|
+				  	T0/2         T1          T2           T0/2
+			**************************************************************************************/
+						
+			//占空比计算，不同扇区，三个桥臂的开通顺序不同
       switch(epwm->sector)
       {
 			case 0:
@@ -366,35 +387,35 @@ void SVPWM(CURRENT_s *current,THETA_s *theta,uint16_t pwm_count,EPWM_s *epwm)
           epwm->epwm2 = PWM_PERIOD/2;
           epwm->epwm3 = PWM_PERIOD/2;
 					break;
+			case 3:
+					epwm->epwm1 = epwm->taon;
+					epwm->epwm2 = epwm->tbon;
+					epwm->epwm3 = epwm->tcon;
+					break;
       case 1:
 				  epwm->epwm1 = epwm->tbon;
           epwm->epwm2 = epwm->taon;
           epwm->epwm3 = epwm->tcon;
           break;
-      case 2:
-				  epwm->epwm1 = epwm->taon;
-          epwm->epwm2 = epwm->tcon;
-          epwm->epwm3 = epwm->tbon;
-          break;
-      case 3:
-				  epwm->epwm1 = epwm->taon;
-          epwm->epwm2 = epwm->tbon;
-          epwm->epwm3 = epwm->tcon;
-          break;
-      case 4:
-				  epwm->epwm1 = epwm->tcon;
-          epwm->epwm2 = epwm->tbon;
-          epwm->epwm3 = epwm->taon;
-          break;
-      case 5:
+			case 5:
 				  epwm->epwm1 = epwm->tcon;
           epwm->epwm2 = epwm->taon;
           epwm->epwm3 = epwm->tbon;
+          break;
+			case 4:
+				  epwm->epwm1 = epwm->tcon;
+          epwm->epwm2 = epwm->tbon;
+          epwm->epwm3 = epwm->taon;
           break;
       case 6:
 				  epwm->epwm1 = epwm->tbon;
           epwm->epwm2 = epwm->tcon;
           epwm->epwm3 = epwm->taon;
+          break;
+      case 2:
+				  epwm->epwm1 = epwm->taon;
+          epwm->epwm2 = epwm->tcon;
+          epwm->epwm3 = epwm->tbon;
           break;
       default: break;
       }		
