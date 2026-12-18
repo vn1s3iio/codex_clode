@@ -1,1 +1,2 @@
 tools/sync.sh text eol=lf
+tools/*.cmd text eol=crlf
