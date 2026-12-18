@@ -84,7 +84,8 @@ void motor_control(void)
 	SVPWM(&current_s,&theta_s,PWM_PERIOD,&epwm_s);
 	
 	//motorflag_s.Motor_EnableFlag = 1;
-			if((motorflag_s.Key_EnPWM == 1||motorflag_s.Zero_EnPWM)&&(motorflag_s.Motor_EnableFlag == 1))  //判断是否打开PWM
+			//if((motorflag_s.Key_EnPWM == 1||motorflag_s.Zero_EnPWM)&&(motorflag_s.Motor_EnableFlag == 1))  //判断是否打开PWM
+			if(motorflag_s.Key_EnPWM == 1 && motorflag_s.Motor_EnableFlag == 1)  //判断是否打开PWM
 			{
 				if(motorflag_s.ERR_OVERCURRENT == 0)
 				{
@@ -97,23 +98,23 @@ void motor_control(void)
 					PWM_DisEnable();
 				}
 			}
-//			else if(adcvalue_s.adcstateflag == 1) //上电零漂校准，给0电压
-//			{
-//				PWM_Enable();
-//				Set_SVPWM_Compare(4200,4200,4200);
+			else if(adcvalue_s.adcstateflag == 1) //上电零漂校准，给0电压
+			{
+				PWM_Enable();
+				Set_SVPWM_Compare(4200,4200,4200);
 //				Motor_Bit16.bits.RUN = 1;
-//			}
-//			else
-//			{
-//				//积分清零
-//				PWM_DisEnable();
+			}
+			else
+			{
+				//积分清零
+				PWM_DisEnable();
 //				//电流环变量初始化
 //				//转速环变量初始化
 //				CurLoopInit(&current_s);
 //				SpeedLoopInit(&speed_s);
-//				Set_SVPWM_Compare(4200,4200,4200);
+				Set_SVPWM_Compare(4200,4200,4200);
 //				Motor_Bit16.bits.RUN = 0;
-//			}			
+			}			
 }
 
 // 软件零位对齐+电流校正（数据保存在flashpage1datasave[16]，引入flash,因ttest1重复，又引出comm_usart，datasave();引出sensorless）
