@@ -113,5 +113,3 @@ current_s.Uq = paraset_s.openloop_Uqref;
 **查到的差异**　按键在 `KeyPro()` 里直接翻转启动请求。上位机通过整数表写入，实测版本的 [parameter_init()](../../xiaobaiFOC/keil_project/class7/STM32g431_FOC/Motor/Motor.c#L39) 缺少 `data_Arr16[0]`（启停）和 `[1]`（控制模式）的绑定。Ud 用的是另一张浮点表 `fdata_Arr[0]`，所以能写 Ud 也不能证明启停命令生效。
 
 **复测方法**　断开动力、保留调试供电。补齐绑定后，分别用实体按键和上位机执行启动、停止，观察 Watch 中的 `Key_EnPWM` 是否都按 0 → 1 → 0 变化。
-
-**另一个待验证的风险**　`writeCD` 冷却期间可能跳过写入却仍返回指令值。界面显示“写入成功”时也要核对 Watch。停止命令未验证可靠前，不依赖上位机停机。
